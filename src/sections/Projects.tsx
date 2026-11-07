@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { SyntheticEvent } from 'react'
 import { Lightbox } from '../components/Lightbox'
 import type { LightboxItem } from '../components/Lightbox'
-import { ExternalLinkIcon, GitHubIcon } from '../components/icons'
+import { ExternalLinkIcon, GitHubIcon, LockIcon } from '../components/icons'
 import { Section, revealStaggerClasses } from '../components/Section'
 import { TechIcon } from '../components/TechIcon'
 import { showsChipIcon } from '../lib/chipIcon'
@@ -339,10 +339,29 @@ export function Projects({ content }: ProjectsProps) {
                             href={project.repo}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`${projects.viewRepo}: ${texts.name}`}
-                            className={`inline-flex items-center gap-2 rounded-md border border-border bg-background px-5 py-2.5 text-sm font-medium ${liftClasses}`}
+                            aria-label={
+                              project.repoVisibility === 'private'
+                                ? `${projects.viewRepo}: ${texts.name} (${projects.privateRepo})`
+                                : `${projects.viewRepo}: ${texts.name}`
+                            }
+                            className={`group/repo relative inline-flex items-center gap-2 rounded-md border border-border bg-background px-5 py-2.5 text-sm font-medium ${liftClasses}`}
                           >
                             <GitHubIcon className="h-5 w-5" />
+                            {project.repoVisibility === 'private' && (
+                              <>
+                                {/* Candado discreto junto al logo. El tooltip
+                                  es visual (hover y foco de teclado); el
+                                  lector de pantalla recibe el dato en el
+                                  aria-label del enlace. */}
+                                <LockIcon className="-ml-1 h-3.5 w-3.5 text-muted" />
+                                <span
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs whitespace-nowrap text-foreground opacity-0 shadow-lg transition-opacity duration-150 group-hover/repo:opacity-100 group-focus-visible/repo:opacity-100 motion-reduce:transition-none"
+                                >
+                                  {projects.privateRepo}
+                                </span>
+                              </>
+                            )}
                             GitHub
                           </a>
                         )}

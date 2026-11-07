@@ -65,6 +65,15 @@ export function ExternalLinkIcon({ className }: IconProps) {
   )
 }
 
+export function LockIcon({ className }: IconProps) {
+  return (
+    <svg {...strokeProps(className)}>
+      <rect x="4" y="11" width="16" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </svg>
+  )
+}
+
 export function GitHubIcon({ className }: IconProps) {
   return (
     <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className={className ?? 'h-5 w-5'}>

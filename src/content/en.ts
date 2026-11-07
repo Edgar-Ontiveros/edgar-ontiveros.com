@@ -113,9 +113,39 @@ export const en: SiteContent = {
     internalTag: 'Internal project',
     viewScreenshots: 'View screenshots',
     viewRepo: 'View repository on GitHub',
+    privateRepo: 'Private repository',
     demoLabel: 'Web App',
     viewDemo: 'Open web app',
     items: {
+      quotes: {
+        name: 'Special Orders System',
+        description:
+          'In production across 11 branches: sales reps submit special-order requests, buyers answer with up to five quoted options tracked against business-hours SLAs per time zone, and confirmed orders are followed through their SAP Business One purchase orders, read live and read-only from HANA, with credit holds and automatic notifications.',
+        detail:
+          'FastAPI + PostgreSQL and React/TypeScript in Docker on AWS; schema-level data hiding by role, a row-locking order state machine, scheduled SAP polling, ~1,000 automated tests and OIDC deploys over SSM.',
+        screenshots: [
+          {
+            alt: 'Special orders dashboard for the last three months with request volume, SLA band, median business hours, conversion and SAP order indicators, plus weekly trend and time-per-stage charts',
+            caption: 'Management dashboard',
+          },
+          {
+            alt: 'Special order detail with the winning quoted option and its line items, the two SAP purchase orders linked to it with their status and dates, and the change history and comments',
+            caption: 'Order with its SAP purchase orders',
+          },
+          {
+            alt: 'Special order request list with folio, client, date, status, SLA band, priority and amount per request',
+            caption: 'Request tracking',
+          },
+          {
+            alt: 'Buyer panel with the open notification tray showing assigned requests and a partially received purchase order alert',
+            caption: 'Buyer panel and notifications',
+          },
+          {
+            alt: 'Sign-in screen of the system on a mobile phone',
+            caption: 'Mobile sign in',
+          },
+        ],
+      },
       'sales-reporting': {
         name: 'Sales Reporting System — SAP B1 HANA',
         description:
@@ -141,69 +171,108 @@ export const en: SiteContent = {
           },
         ],
       },
-      quotes: {
-        name: 'Quotation Management System',
+      bot: {
+        name: 'Bot-Herinox — AI Assistant over SAP',
         description:
-          'In production across 11 branches, replacing a WhatsApp-and-email process: quote requests with business-hours SLA tracking, and read-only SAP Business One (HANA) integration that links live purchase orders, derives their status and auto-notifies changes and overdue deliveries.',
+          'Chat assistant for executives, deployed on AWS and in a pilot phase: Claude answers questions in Spanish through tool calling with exact figures queried live and read-only from SAP Business One (HANA), returned as typed blocks — figures, tables and follow-up actions — with their source.',
         detail:
-          'Site-to-site VPN to SAP across AWS regions, schema-level data hiding by role, ~900 automated tests, approval-gated CI/CD.',
+          'FastAPI + PostgreSQL and a React/TypeScript PWA in Docker on AWS; 22 parameterized SQL queries plus an open-query mode validated on the syntax tree against a table allow-list, a read-only HANA user, rate limits, ~280 tests and CI-gated OIDC deploys.',
         screenshots: [
           {
-            alt: 'Quotation system dashboard with request volume, SLA band, median hours, conversion and confirmed revenue indicators plus weekly trend, stage time, funnel and band distribution charts',
-            caption: 'Management dashboard',
+            alt: 'Bot-Herinox chat answering “Sales of the month by branch” with the period total, subtotal before tax, credit notes and a per-branch table of invoices, total with tax and credit notes',
+            caption: 'Answer with live SAP data',
           },
           {
-            alt: 'SAP orders list linking each quote folio to its purchase orders, with branch, derived status, delivery date, warehouse and last update',
-            caption: 'Purchase orders linked from SAP',
+            alt: 'Bot-Herinox chat asking which item to look up and then answering with its available stock in kilograms by warehouse, links to its movements and sales, and the SAP source line',
+            caption: 'Item stock by warehouse',
           },
           {
-            alt: 'Quote request list with folio, client, date, status, SLA band, priority and amount per request',
-            caption: 'Quote request tracking',
+            alt: 'Bot-Herinox home screen with a greeting, suggested questions and the question box',
+            caption: 'Home screen',
+          },
+        ],
+      },
+      payments: {
+        name: 'Payment Reconciliation System',
+        description:
+          'In production since October 2026 for Credit & Collections: imports statements from six bank accounts (CSV, TXT and PDF, with the format detected from the content), keeps only customer deposits and reconciles each one against payments in SAP Business One, read-only from HANA — about 95% automatically, with over 99% precision on a held-out period.',
+        detail:
+          'FastAPI + PostgreSQL and React/TypeScript (Mantine) in Docker on AWS; scheduled re-checks under an advisory lock, SHA-256 duplicate fingerprints, a full audit log, an 85% coverage gate over ~370 tests and OIDC deploys.',
+        screenshots: [
+          {
+            alt: "Payments board grouped by bank account, listing each deposit's date, amount, payer and concept, payment method, branch, days pending and status, with deposits already registered in SAP struck through",
+            caption: 'Deposits and reconciliation status',
           },
           {
-            alt: 'Buyer panel with the open notification tray showing assigned requests and a partially received purchase order alert',
-            caption: 'Buyer panel and notifications',
+            alt: "Detail panel of a deposit registered in SAP, showing the SAP payment, client, applied invoice and how it was reconciled, next to the deposit's bank data",
+            caption: 'Deposit reconciled against SAP',
           },
           {
-            alt: 'Sign-in screen of the quotation system on a mobile phone',
-            caption: 'Mobile sign in',
+            alt: 'Top of the payments board with pending, unidentified, registered-today and returned counters, the SAP connection status and filters by account, status, branch, payment method and period',
+            caption: 'Summary and filters',
           },
         ],
       },
       pricing: {
-        name: 'Automated Pricing Engine',
+        name: 'Branch Price List Generator',
         description:
-          'Turns SAP master data into branch price lists, cost sheets and variance reports under supplier-priority rules with fail-closed validation.',
+          'In production since October 2026: calculates the sale-price lists of 8 branches from SAP Business One master data read live and read-only from HANA, delivers SAP-ready load files, records why every price changed and then verifies that SAP loaded each list.',
         detail:
-          'Migrated from Streamlit to FastAPI + React, keeping the original as a parity test.',
+          'FastAPI + PostgreSQL/Alembic and React in Docker on AWS; fail-closed validation, generation as a background job over a process pool, zero differences against the legacy engine across 45,112 branch–item pairs, 272 tests and OIDC deploys with health-check rollback.',
         screenshots: [
           {
-            alt: 'Pricing engine upload step: SAP master file and branch templates, with the four-stage process indicator',
-            caption: 'File upload and validation',
+            alt: 'Price list generator home with the pre-run checks (SAP data, exchange rate, supplier list and carbon steel parameters) and the branches to calculate',
+            caption: 'Pre-run checks and branches',
+          },
+          {
+            alt: "Generated run summary with the number of prices going up and down, new items and items losing their price, and the SAP load status of each branch's list",
+            caption: 'Branch lists and SAP load status',
+          },
+          {
+            alt: 'Changes report filtered to price increases, listing item, description, branch, previous and new price, percentage change and the reason for each change',
+            caption: 'Price changes with their reasons',
           },
         ],
       },
-      codegen: {
-        name: 'SAP Article Code Generator',
+      glpi: {
+        name: 'IT Service Desk — GLPI',
         description:
-          'Infers SAP code, product hierarchy, unit of measure and weight for new items from the most similar historical records.',
-        detail: 'Multi-stage Docker build on EC2 with persistent EBS storage.',
+          'IT service management for a three-company group, in production since October 2026: a self-service portal in Spanish, ticket categories with business-hours SLAs, and an inventory of 522 assets and 67 licenses loaded and verified with idempotent scripts over the GLPI REST API.',
+        detail:
+          'GLPI 11 on AWS (EC2 behind CloudFront, SSM, ECR) with Docker Compose and MariaDB; OIDC-authenticated GitHub Actions deploys, secrets only in SSM Parameter Store and a custom PHP plugin for IT equipment handover forms.',
         screenshots: [
           {
-            alt: 'Code generator with a free-text item description, the inferred SAP code at 100% confidence and the fields ready for SAP',
-            caption: 'Code generation from a description',
+            alt: "GLPI ticket list with counters for open, new, pending, assigned, planned, solved and closed tickets, and each ticket's status, dates, priority, category and resolution deadline",
+            caption: 'Service desk tickets',
+          },
+          {
+            alt: "GLPI computer inventory listing each asset's entity, status, manufacturer, type, model, location and last update",
+            caption: 'Asset inventory',
+          },
+          {
+            alt: 'GLPI software license list with each license, its entity and the program it covers',
+            caption: 'License management',
           },
         ],
       },
-      'purchase-orders': {
-        name: 'Purchase Order Processor',
+      melanoma: {
+        name: 'Assisted Melanoma Detection',
         description:
-          'Parses CFDI XML invoices and PDF proformas into SAP-ready Excel: unit conversion, line-item grouping, supplier-parser Protocol.',
-        detail: 'Strict mypy and 97 tests.',
+          'Thesis project, not yet deployed: a triage-support tool — not a diagnostic device — that returns a calibrated melanoma probability and a class-activation map for a dermatoscopic image. Trained on ISIC 2020 with deduplicated, patient-grouped splits and a locked test set.',
+        detail:
+          'Ensemble of three EfficientNetV2-S networks (PyTorch/timm) exported to ONNX and served by FastAPI + ONNX Runtime with a React UI in a single Docker image; Hydra configs, SHA-256-pinned data and an ONNX–PyTorch parity check.',
         screenshots: [
           {
-            alt: 'Purchase order processor with uploaded invoice files and the resulting order grouped by gauge, pieces and pallets',
-            caption: 'Invoice processing to SAP-ready output',
+            alt: 'Home screen of the melanoma detection tool with an upload area for a dermatoscopic image and four example images from the ISIC 2020 dataset (CC BY-NC 4.0)',
+            caption: 'Analysis screen',
+          },
+          {
+            alt: 'Analysis result for an ISIC 2020 melanoma example: calibrated probability against the base rate, a refer-to-dermatology recommendation and a class-activation map over the lesion',
+            caption: 'Result: referred lesion',
+          },
+          {
+            alt: 'Analysis result for a benign ISIC 2020 example: low calibrated probability below the referral threshold, with its class-activation map',
+            caption: 'Result: lesion below the threshold',
           },
         ],
       },

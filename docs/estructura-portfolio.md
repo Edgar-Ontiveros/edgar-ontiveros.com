@@ -74,18 +74,32 @@ Timeline vertical: línea con nodos cian, años grandes en mono, tags de stack p
 ## 5 · Projects — `04 · Production systems`
 
 - Subtítulo de sección: *"Systems currently running in production."*
-- Grid 2×2 (desktop). Cada tarjeta: screenshot con marco de navegador estilizado, nombre, 2 líneas problema→solución, chips, link a GitHub y, en ventas y cotizaciones, link a la app web en producción (https://ventas.appsherinox.com/ · https://cotizaciones.appsherinox.com/).
+- Grid de 2 columnas (desktop), 1 en móvil. Cada tarjeta: miniatura que rota entre sus capturas horizontales (blur-up y crossfade; fija con reduced-motion), nombre, descripción, línea de detalle en mono, chips de tecnología, enlace a GitHub en todas y enlace a la app web en producción cuando existe (tomado del README o de la configuración de despliegue de cada repositorio, verificado con 200). Los repositorios privados llevan un candado junto al logo de GitHub con tooltip *"Private repository" / "Repositorio privado"*, que también va en el nombre accesible del enlace. Al hacer clic en la miniatura se abre el visor con todas las capturas y su pie.
+- Textos completos (EN/ES), alt y pie de cada captura: `src/content/en.ts` / `es.ts`; datos (orden, enlaces, visibilidad, capturas): `src/content/projects.ts`.
 
-1. **Quotation Management System** — Internal platform for 11 branches: quote requests, business-hours SLA tracking across time zones, and quoted vs. confirmed revenue by branch, buyer, rep and client. Alembic migrations, background scheduler, pytest against real PostgreSQL, gated CI/CD deploys.
-   `FastAPI · PostgreSQL 17 · React 19 · Docker · GitHub Actions`
-2. **Automated Pricing Engine** — Turns SAP master data into branch price lists, cost sheets and variance reports under supplier-priority rules with fail-closed validation. Migrated from Streamlit to FastAPI + React, keeping the original as a parity test.
-   `FastAPI · React · Pandas · Docker`
-3. **SAP Article Code Generator** — Infers SAP code, product hierarchy, unit of measure and weight for new items from the most similar historical records. Multi-stage Docker build on EC2 with persistent EBS storage.
-   `FastAPI · scikit-learn · RapidFuzz · AWS EC2/EBS`
-4. **Purchase Order Processor** — Parses CFDI XML invoices and PDF proformas into SAP-ready Excel: unit conversion, line-item grouping, supplier-parser Protocol. Strict mypy and 97 tests.
-   `FastAPI · Pydantic · lxml · pdfplumber`
+1. **Special Orders System** — In production across 11 branches: sales reps submit special-order requests, buyers answer with up to five quoted options tracked against business-hours SLAs per time zone, and confirmed orders are followed through their SAP Business One purchase orders, read live and read-only from HANA, with credit holds and automatic notifications. FastAPI + PostgreSQL and React/TypeScript in Docker on AWS; schema-level data hiding by role, a row-locking order state machine, scheduled SAP polling, ~1,000 automated tests and OIDC deploys over SSM.
+   `FastAPI · PostgreSQL · React + TypeScript · SAP HANA (hdbcli) · AWS · GitHub Actions`
+   GitHub `Edgar-Ontiveros/proyecto-cotizaciones` (privado) · app web https://cotizaciones.appsherinox.com/
+2. **Sales Reporting System — SAP B1 HANA** — Commercial analytics platform for a 10-branch steel distributor: queries SAP Business One (HANA) in real time and read-only over a site-to-site VPN, manages budgets, portfolios and auditing in PostgreSQL, and delivers 53 KPIs validated with ~300 automated tests, 64 of them against live HANA. FastAPI + React/TypeScript in Docker on AWS; SELECT-only runtime guard, RBAC with a full audit log, business-day-equivalent year-over-year comparison, and OIDC-gated CI/CD with manual approval.
+   `FastAPI · PostgreSQL · SAP HANA (hdbcli) · React + TypeScript · Docker · AWS`
+   GitHub `Edgar-Ontiveros/ventas-proyecto` (privado) · app web https://ventas.appsherinox.com/
+3. **Bot-Herinox — AI Assistant over SAP** — Chat assistant for executives, deployed on AWS and in a pilot phase: Claude answers questions in Spanish through tool calling with exact figures queried live and read-only from SAP Business One (HANA), returned as typed blocks — figures, tables and follow-up actions — with their source. FastAPI + PostgreSQL and a React/TypeScript PWA in Docker on AWS; 22 parameterized SQL queries plus an open-query mode validated on the syntax tree against a table allow-list, a read-only HANA user, rate limits, ~280 tests and CI-gated OIDC deploys.
+   `FastAPI · Claude API · SAP HANA (hdbcli) · PostgreSQL · React + TypeScript · AWS`
+   GitHub `Edgar-Ontiveros/bot-Herinox` (privado) · app web https://bot.appsherinox.com/
+4. **Payment Reconciliation System** — In production since October 2026 for Credit & Collections: imports statements from six bank accounts (CSV, TXT and PDF, with the format detected from the content), keeps only customer deposits and reconciles each one against payments in SAP Business One, read-only from HANA — about 95% automatically, with over 99% precision on a held-out period. FastAPI + PostgreSQL and React/TypeScript (Mantine) in Docker on AWS; scheduled re-checks under an advisory lock, SHA-256 duplicate fingerprints, a full audit log, an 85% coverage gate over ~370 tests and OIDC deploys.
+   `FastAPI · PostgreSQL · SAP HANA (hdbcli) · React + TypeScript · Docker · AWS`
+   GitHub `Edgar-Ontiveros/pagos-herinox` (privado) · app web https://pagos.appsherinox.com/
+5. **Branch Price List Generator** — In production since October 2026: calculates the sale-price lists of 8 branches from SAP Business One master data read live and read-only from HANA, delivers SAP-ready load files, records why every price changed and then verifies that SAP loaded each list. FastAPI + PostgreSQL/Alembic and React in Docker on AWS; fail-closed validation, generation as a background job over a process pool, zero differences against the legacy engine across 45,112 branch–item pairs, 272 tests and OIDC deploys with health-check rollback.
+   `FastAPI · PostgreSQL · SAP HANA (hdbcli) · Pandas · React · AWS`
+   GitHub `Edgar-Ontiveros/auto-precios` (privado) · app web https://precios.appsherinox.com/
+6. **IT Service Desk — GLPI** — IT service management for a three-company group, in production since October 2026: a self-service portal in Spanish, ticket categories with business-hours SLAs, and an inventory of 522 assets and 67 licenses loaded and verified with idempotent scripts over the GLPI REST API. GLPI 11 on AWS (EC2 behind CloudFront, SSM, ECR) with Docker Compose and MariaDB; OIDC-authenticated GitHub Actions deploys, secrets only in SSM Parameter Store and a custom PHP plugin for IT equipment handover forms.
+   `GLPI · AWS · Docker · MariaDB · GitHub Actions · Python`
+   GitHub `Edgar-Ontiveros/glpi-herinox` (privado) · app web https://soporte.appsherinox.com/
+7. **Assisted Melanoma Detection** — Thesis project, not yet deployed: a triage-support tool — not a diagnostic device — that returns a calibrated melanoma probability and a class-activation map for a dermatoscopic image. Trained on ISIC 2020 with deduplicated, patient-grouped splits and a locked test set. Ensemble of three EfficientNetV2-S networks (PyTorch/timm) exported to ONNX and served by FastAPI + ONNX Runtime with a React UI in a single Docker image; Hydra configs, SHA-256-pinned data and an ONNX–PyTorch parity check.
+   `PyTorch · timm · ONNX Runtime · FastAPI · React + TypeScript · Docker`
+   GitHub `Edgar-Ontiveros/melanoma-detection` (público) · sin app web (no desplegado)
 
-- Screenshots: pendientes (guía ya entregada).
+- Capturas: de producción (melanoma, de la demo local con ejemplos de ISIC 2020), 1600×900, saneadas con el desenfoque de `scripts/generate_project_images.py` (cada caja documentada ahí). Pedidos Especiales conserva además las de notificaciones y móvil; Ventas, sus 4 capturas originales.
 
 ## 6 · Education & Certifications — `05`
 
@@ -153,7 +167,7 @@ Pipeline: los originales viven en `raw-assets/`; el build genera versiones optim
 |---|---|
 | PDF de LinkedIn (certificaciones) | Pendiente |
 | Foto del CV en resolución original | Pendiente |
-| Screenshots de los 4 proyectos | Pendiente |
+| Screenshots de los 7 proyectos | ✔ De producción, saneadas (2026-11-07) |
 | Año del trabajo de Raman | Pendiente |
 | Foto torque Safran | ✔ Recibida |
 | Fotos presentación melanoma + congreso | ✔ Recibidas |

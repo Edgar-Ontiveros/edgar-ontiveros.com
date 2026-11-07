@@ -90,6 +90,9 @@ export interface SiteContent {
         el nombre del proyecto: cuatro enlaces "GitHub" a secas serían
         idénticos para un lector de pantalla). */
     viewRepo: string
+    /** Tooltip del candado de los repositorios privados; también se suma al
+        nombre accesible de su enlace. */
+    privateRepo: string
     /** Texto visible del enlace a la app web en producción. */
     demoLabel: string
     /** Prefijo del nombre accesible de ese enlace (mismo patrón que viewRepo). */

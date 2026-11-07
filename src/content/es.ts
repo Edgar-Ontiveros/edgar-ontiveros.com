@@ -114,9 +114,39 @@ export const es: SiteContent = {
     internalTag: 'Proyecto interno',
     viewScreenshots: 'Ver capturas',
     viewRepo: 'Ver repositorio en GitHub',
+    privateRepo: 'Repositorio privado',
     demoLabel: 'App web',
     viewDemo: 'Abrir app web',
     items: {
+      quotes: {
+        name: 'Pedidos Especiales',
+        description:
+          'En producción en 11 sucursales: los vendedores envían solicitudes de pedido especial, los compradores responden con hasta cinco opciones cotizadas medidas con SLA en horario hábil por zona horaria, y los pedidos confirmados se siguen a través de sus órdenes de compra de SAP Business One, leídas en vivo y en solo lectura desde HANA, con liberaciones de crédito y notificaciones automáticas.',
+        detail:
+          'FastAPI + PostgreSQL y React/TypeScript en Docker sobre AWS; ocultamiento de datos por rol a nivel de esquema, máquina de estados del pedido con bloqueo de fila, consulta programada a SAP, ~1,000 pruebas automatizadas y despliegues por OIDC vía SSM.',
+        screenshots: [
+          {
+            alt: 'Dashboard de pedidos especiales de los últimos tres meses con indicadores de volumen de solicitudes, banda de SLA, mediana de horas hábiles, conversión y pedidos en SAP, y gráficas de tendencia semanal y tiempo por etapa',
+            caption: 'Dashboard de gestión',
+          },
+          {
+            alt: 'Detalle de un pedido especial con la opción cotizada ganadora y sus partidas, las dos órdenes de compra de SAP vinculadas con su estatus y fechas, y el historial de cambios y los comentarios',
+            caption: 'Pedido con sus órdenes de compra de SAP',
+          },
+          {
+            alt: 'Lista de solicitudes de pedido especial con folio, cliente, fecha, estado, banda de SLA, prioridad y monto por solicitud',
+            caption: 'Seguimiento de solicitudes',
+          },
+          {
+            alt: 'Panel del comprador con la bandeja de notificaciones abierta mostrando solicitudes asignadas y una alerta de orden de compra parcialmente recibida',
+            caption: 'Panel del comprador y notificaciones',
+          },
+          {
+            alt: 'Pantalla de inicio de sesión del sistema en un teléfono móvil',
+            caption: 'Inicio de sesión móvil',
+          },
+        ],
+      },
       'sales-reporting': {
         name: 'Sistema de Reporte de Ventas — SAP B1 HANA',
         description:
@@ -142,69 +172,108 @@ export const es: SiteContent = {
           },
         ],
       },
-      quotes: {
-        name: 'Sistema de Gestión de Cotizaciones',
+      bot: {
+        name: 'Bot-Herinox — Asistente de IA sobre SAP',
         description:
-          'En producción en 11 sucursales, sustituyendo un proceso por WhatsApp y correo: solicitudes de cotización con SLA en horario hábil, e integración de solo lectura con SAP Business One (HANA) que vincula las órdenes de compra reales, deriva su estatus y notifica automáticamente cambios y entregas vencidas.',
+          'Asistente de chat para directivos, desplegado en AWS y en fase piloto: Claude responde preguntas en español mediante tool calling con cifras exactas consultadas en vivo y en solo lectura en SAP Business One (HANA), devueltas como bloques tipados —cifras, tablas y acciones de seguimiento— con su fuente.',
         detail:
-          'VPN sitio a sitio hacia SAP entre regiones de AWS, ocultamiento de datos por rol a nivel de esquema, ~900 pruebas automatizadas, CI/CD con aprobación manual.',
+          'FastAPI + PostgreSQL y una PWA en React/TypeScript en Docker sobre AWS; 22 consultas SQL parametrizadas más un modo de consulta abierta validado sobre el árbol sintáctico contra una lista de tablas permitidas, usuario de HANA de solo lectura, límites de uso, ~280 pruebas y despliegues por OIDC condicionados a CI.',
         screenshots: [
           {
-            alt: 'Dashboard del sistema de cotizaciones con indicadores de volumen de solicitudes, banda de SLA, mediana de horas, conversión e ingreso confirmado, y gráficas de tendencia semanal, tiempo por etapa, embudo y distribución de bandas',
-            caption: 'Dashboard de gestión',
+            alt: 'Chat de Bot-Herinox respondiendo «Ventas del mes por sucursal» con el total del periodo, subtotal sin IVA, notas de crédito y una tabla por sucursal de facturas, total con IVA y notas de crédito',
+            caption: 'Respuesta con datos de SAP en vivo',
           },
           {
-            alt: 'Lista de pedidos en SAP que vincula cada folio de cotización con sus órdenes de compra, con sucursal, estatus derivado, fecha de entrega, almacén y última actualización',
-            caption: 'Órdenes de compra vinculadas desde SAP',
+            alt: 'Chat de Bot-Herinox que pregunta qué artículo consultar y después responde con su existencia disponible en kilos por almacén, enlaces a sus movimientos y ventas, y la línea de fuente de SAP',
+            caption: 'Existencia de un artículo por almacén',
           },
           {
-            alt: 'Lista de solicitudes de cotización con folio, cliente, fecha, estado, banda de SLA, prioridad y monto por solicitud',
-            caption: 'Seguimiento de solicitudes',
+            alt: 'Pantalla de inicio de Bot-Herinox con un saludo, preguntas sugeridas y la caja para escribir la pregunta',
+            caption: 'Pantalla de inicio',
+          },
+        ],
+      },
+      payments: {
+        name: 'Sistema de Conciliación de Pagos',
+        description:
+          'En producción desde octubre de 2026 para Crédito y Cobranza: importa los estados de cuenta de seis cuentas bancarias (CSV, TXT y PDF, con el formato detectado por su contenido), conserva solo los abonos de clientes y concilia cada uno contra los pagos de SAP Business One, en solo lectura desde HANA: alrededor del 95 % en automático, con más de 99 % de precisión en un periodo fuera de muestra.',
+        detail:
+          'FastAPI + PostgreSQL y React/TypeScript (Mantine) en Docker sobre AWS; reverificación programada con candado consultivo, huella SHA-256 contra duplicados, bitácora de auditoría completa, umbral de 85 % de cobertura sobre ~370 pruebas y despliegues por OIDC.',
+        screenshots: [
+          {
+            alt: 'Tablero de abonos agrupado por cuenta bancaria, con fecha, importe, ordenante y concepto, forma de pago, sucursal, días pendientes y estado de cada depósito; los ya registrados en SAP aparecen tachados',
+            caption: 'Depósitos y estado de conciliación',
           },
           {
-            alt: 'Panel del comprador con la bandeja de notificaciones abierta mostrando solicitudes asignadas y una alerta de orden de compra parcialmente recibida',
-            caption: 'Panel del comprador y notificaciones',
+            alt: 'Panel de detalle de un depósito registrado en SAP, con el pago de SAP, el cliente, la factura aplicada y cómo se concilió, junto a los datos bancarios del depósito',
+            caption: 'Depósito conciliado contra SAP',
           },
           {
-            alt: 'Pantalla de inicio de sesión del sistema de cotizaciones en un teléfono móvil',
-            caption: 'Inicio de sesión móvil',
+            alt: 'Parte superior del tablero de abonos con los contadores de pendientes, sin identificar, registrados hoy y devueltos, el estado de la conexión con SAP y filtros por cuenta, estado, sucursal, forma de pago y periodo',
+            caption: 'Resumen y filtros',
           },
         ],
       },
       pricing: {
-        name: 'Motor Automático de Precios',
+        name: 'Generador de Listas de Precios',
         description:
-          'Convierte el maestro de SAP en listas de precios por sucursal, respaldos de costos y reportes de variaciones, con reglas de prioridad de proveedor y validación fail-closed.',
+          'En producción desde octubre de 2026: calcula las listas de precios de venta de 8 sucursales a partir del maestro de SAP Business One leído en vivo y en solo lectura desde HANA, entrega los archivos listos para cargar en SAP, registra por qué cambió cada precio y después verifica que SAP cargó cada lista.',
         detail:
-          'Migrado de Streamlit a FastAPI + React, conservando el original como prueba de paridad.',
+          'FastAPI + PostgreSQL/Alembic y React en Docker sobre AWS; validación fail-closed, generación como trabajo en segundo plano con un pool de procesos, cero diferencias contra el motor anterior en 45,112 pares sucursal–artículo, 272 pruebas y despliegues por OIDC con rollback por health check.',
         screenshots: [
           {
-            alt: 'Paso de carga del motor de precios: archivo maestro SAP y plantillas por sucursal, con el indicador de proceso en cuatro etapas',
-            caption: 'Carga y validación de archivos',
+            alt: 'Inicio del generador de listas de precios con las verificaciones previas (datos de SAP, tipo de cambio, lista del proveedor y parámetros de acero al carbón) y las sucursales a calcular',
+            caption: 'Verificaciones previas y sucursales',
+          },
+          {
+            alt: 'Resumen de una corrida generada con el número de precios que suben y bajan, artículos nuevos y artículos que pierden precio, y el estado de carga en SAP de la lista de cada sucursal',
+            caption: 'Listas por sucursal y su carga en SAP',
+          },
+          {
+            alt: 'Reporte de variaciones filtrado a los precios que suben, con artículo, descripción, sucursal, precio anterior y nuevo, variación porcentual y el motivo de cada cambio',
+            caption: 'Variaciones con su motivo',
           },
         ],
       },
-      codegen: {
-        name: 'Generador de Códigos de Artículo SAP',
+      glpi: {
+        name: 'Mesa de Servicio de TI — GLPI',
         description:
-          'Infere código SAP, jerarquía de producto, unidad de medida y peso de artículos nuevos a partir de los registros históricos más similares.',
-        detail: 'Build de Docker multi-etapa en EC2 con almacenamiento persistente en EBS.',
+          'Gestión de servicios de TI para un grupo de tres empresas, en producción desde octubre de 2026: portal de autoservicio en español, categorías de tickets con SLA en horario hábil e inventario de 522 activos y 67 licencias cargado y verificado con scripts idempotentes sobre la API REST de GLPI.',
+        detail:
+          'GLPI 11 en AWS (EC2 detrás de CloudFront, SSM, ECR) con Docker Compose y MariaDB; despliegues con GitHub Actions autenticados por OIDC, secretos solo en SSM Parameter Store y un plugin propio en PHP para las responsivas de equipo de TI.',
         screenshots: [
           {
-            alt: 'Generador de códigos con la descripción libre de un artículo, el código SAP inferido con 100% de confianza y los campos listos para el alta en SAP',
-            caption: 'Generación de código desde una descripción',
+            alt: 'Lista de tickets de GLPI con contadores de casos abiertos, entrantes, pendientes, asignados, planeados, resueltos y cerrados, y el estado, fechas, prioridad, categoría y tiempo de resolución de cada ticket',
+            caption: 'Tickets de la mesa de servicio',
+          },
+          {
+            alt: 'Inventario de computadoras de GLPI con la entidad, estado, fabricante, tipo, modelo, ubicación y última modificación de cada activo',
+            caption: 'Inventario de activos',
+          },
+          {
+            alt: 'Lista de licencias de software de GLPI con cada licencia, su entidad y el programa que cubre',
+            caption: 'Control de licencias',
           },
         ],
       },
-      'purchase-orders': {
-        name: 'Procesador de Órdenes de Compra',
+      melanoma: {
+        name: 'Detección asistida de melanoma',
         description:
-          'Convierte facturas CFDI en XML y proformas en PDF en Excel listo para SAP: conversión de unidades, agrupado de partidas y Protocol de parsers por proveedor.',
-        detail: 'mypy estricto y 97 tests.',
+          'Proyecto de tesis, aún sin desplegar: herramienta de apoyo a la priorización —no un dispositivo de diagnóstico— que entrega una probabilidad calibrada de melanoma y un mapa de activación para una imagen dermatoscópica. Entrenada con ISIC 2020, con particiones por paciente sin duplicados y un conjunto de prueba bloqueado.',
+        detail:
+          'Ensamble de tres EfficientNetV2-S (PyTorch/timm) exportado a ONNX y servido con FastAPI + ONNX Runtime y una interfaz React en una sola imagen Docker; configuración con Hydra, datos fijados por SHA-256 y verificación de paridad ONNX–PyTorch.',
         screenshots: [
           {
-            alt: 'Procesador de órdenes de compra con los archivos de factura cargados y la orden resultante agrupada por calibre, piezas y tarimas',
-            caption: 'Procesamiento de factura a formato SAP',
+            alt: 'Pantalla principal de la herramienta de detección de melanoma con un área para subir una imagen dermatoscópica y cuatro imágenes de ejemplo del dataset ISIC 2020 (CC BY-NC 4.0)',
+            caption: 'Pantalla de análisis',
+          },
+          {
+            alt: 'Resultado del análisis de un ejemplo de melanoma de ISIC 2020: probabilidad calibrada frente a la tasa base, recomendación de referir a dermatología y mapa de activación sobre la lesión',
+            caption: 'Resultado: lesión referida',
+          },
+          {
+            alt: 'Resultado del análisis de un ejemplo benigno de ISIC 2020: probabilidad calibrada baja, por debajo del umbral de referencia, con su mapa de activación',
+            caption: 'Resultado: lesión bajo el umbral',
           },
         ],
       },
