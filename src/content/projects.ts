@@ -139,32 +139,32 @@ export const PROJECTS: Project[] = [
       {
         thumb: `${IMAGE_DIR}/quotes-1-dashboard-thumb.webp`,
         thumbWidth: 800,
-        thumbHeight: 382,
+        thumbHeight: 450,
         placeholder:
-          'data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoYAAsAPt1cp00opSOiMAgBEBuJZwDCgCHfw7CpMagAAP7tsxKjJuKdAoH+jRglmglZU2BmW12wIXo/3xabaX2l5SoJjDAA',
+          'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABwAwCdASoYAA4APt1gqU2opaQiMAgBEBuJZQC/OGle3+thZlYA/vmKfb8Pwj1TkG3qC6mXW+utxBA7ETOsoqKrlC79RmPxvzYzO0wdLGiFtRYhfCYYpAAA',
         large: `${IMAGE_DIR}/quotes-1-dashboard-large.webp`,
         largeWidth: 1600,
-        largeHeight: 764,
+        largeHeight: 900,
       },
       {
         thumb: `${IMAGE_DIR}/quotes-2-order-po-thumb.webp`,
         thumbWidth: 800,
-        thumbHeight: 396,
+        thumbHeight: 450,
         placeholder:
-          'data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoYAAwAPt1cpkyopSOiMAgBEBuJZwAAW+wc/z+9BYhAAP7tsTJ4m34b2zZOZC6orZfQ2V309I84BnE3zt5FHAAA',
+          'data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwBACdASoYAA4APt1gp00opaOiMAgBEBuJZQCdH8ADA1IliFtEI4CCg/AA/uevfbaxOv8VQE1+IbJ5a0wHxckJmkemPrXzTFpbq/L724mXchMAf3UQY5hBcAA=',
         large: `${IMAGE_DIR}/quotes-2-order-po-large.webp`,
         largeWidth: 1600,
-        largeHeight: 791,
+        largeHeight: 900,
       },
       {
         thumb: `${IMAGE_DIR}/quotes-3-requests-thumb.webp`,
         thumbWidth: 800,
-        thumbHeight: 391,
+        thumbHeight: 450,
         placeholder:
-          'data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASoYAAwAPt1cqUyopSQiMAgBEBuJZwBTAAehzcIJqvj//JAA/urzjdQ7N/ikMjuUyvEN8B3vTsSc0KLeNDBVr6Gye8AAAA==',
+          'data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoYAA4APt1apkyopSOiMAgBEBuJZQCdACHhS2DdtZrT0AD+5699trA6YNUIEA2o6HyyA9prEHSMchUCWHuP5OsICYUmDaAysjCHfygd+30AAA==',
         large: `${IMAGE_DIR}/quotes-3-requests-large.webp`,
         largeWidth: 1600,
-        largeHeight: 782,
+        largeHeight: 900,
       },
       {
         thumb: `${IMAGE_DIR}/quotes-4-notifications-thumb.webp`,

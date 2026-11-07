@@ -76,26 +76,50 @@ YOY_BAR_LABEL_BOXES: list[Box] = [
 # sobre datos sensibles. Documentar aquí QUÉ tapa cada caja al agregar
 # capturas nuevas.
 REDACTIONS: dict[str, list[Box]] = {
-    # Dashboard de cotizaciones (1600x764): valor del KPI "Confirmado (MXN)" y
-    # su línea "origen" con importes MXN/USD; montos de la línea "Referencia
-    # (cotizadas hoy)". Las métricas operativas (conteos, horas, %) quedan.
-    "cotizaciones-1-tablero.jpg": [
-        (1372, 110, 1590, 158),
-        (302, 172, 492, 192),
+    # Capturas de producción de 1600x900 (área de página, sin la interfaz del
+    # navegador). El nombre de Edgar (dueño del sitio) en cabeceras y saludos
+    # queda visible; se tapan los de cualquier otra persona.
+    #
+    # Dashboard de Pedidos Especiales, últimos 3 meses: valor del KPI "Pedido
+    # SAP (MXN)" con su línea "origen" (MXN/USD) y los dos importes de la
+    # línea "Referencia (cotizadas hoy)". Las métricas operativas (conteos,
+    # horas, %) y las gráficas quedan. El KPI (texto grande) lleva dos
+    # pasadas.
+    "cotizaciones-1-tablero.png": [
+        (1368, 244, 1564, 362, BLUR),
+        (1368, 244, 1564, 362, BLUR),
+        (428, 388, 738, 408, BLUR),
     ],
-    # Pedidos en SAP (1600x791): columna "Folio · cliente" completa (los folios
-    # tienen ancho variable y el nombre del cliente arranca pegado a ellos) y
-    # columna "OC(s)" con números de orden de compra de SAP, incluida la fila
-    # con cuatro OC.
-    "cotizaciones-2-pedido-oc.jpg": [
-        (152, 128, 540, 788),
-        (626, 128, 800, 788),
+    # Solicitud con su pedido en SAP (MTZ-681, dos OC):
+    #  - Opción ganadora: importe en USD, tipo de cambio y consolidado en MXN;
+    #    columnas Precio unit., Importe y Proveedor de la tabla de partidas
+    #    (No., Cotizado, Moneda y Entrega quedan).
+    #  - Tarjetas "Pedido en SAP": número de cada OC, la línea con proveedor,
+    #    subtotal, IVA, total y TC, y el nombre del encargado de compras.
+    #    Estatus, sucursal, fechas y "Sin entradas/factura" quedan.
+    #  - Historial y comentarios: nombres de quien hizo cada cambio y de quien
+    #    comentó (los estados y el texto genérico del comentario quedan).
+    "cotizaciones-2-pedido-oc.png": [
+        (664, 120, 1218, 142, BLUR),
+        (676, 194, 872, 256, BLUR),
+        (884, 194, 1066, 256, BLUR),
+        (1370, 194, 1556, 256, BLUR),
+        (396, 340, 520, 362, BLUR),
+        (246, 363, 956, 384, BLUR),
+        (392, 400, 540, 417, BLUR),
+        (396, 502, 520, 524, BLUR),
+        (246, 526, 1048, 547, BLUR),
+        (392, 563, 540, 580, BLUR),
+        (280, 730, 383, 747, BLUR),
+        (280, 800, 383, 817, BLUR),
+        (280, 870, 360, 887, BLUR),
+        (934, 719, 1018, 736, BLUR),
     ],
-    # Solicitudes (1600x782): columna Cliente (empresas y personas) y columna
-    # Monto con importes de referencia.
-    "cotizaciones-3-solicitudes.jpg": [
-        (402, 208, 760, 780),
-        (1300, 208, 1440, 780),
+    # Solicitudes: columna Cliente (empresas y personas) y columna Monto con
+    # importes de referencia. Folio, fecha, estado, banda y prioridad quedan.
+    "cotizaciones-3-solicitudes.png": [
+        (418, 300, 722, 900, BLUR),
+        (1122, 300, 1320, 900, BLUR),
     ],
     # Panel de comprador con notificaciones (1600x736): nombre del usuario en
     # la cabecera, columna Cliente y el número de OC de SAP citado en la
@@ -165,6 +189,133 @@ REDACTIONS: dict[str, list[Box]] = {
         (48, 1130, 348, 1168, BLUR),
         (398, 1130, 692, 1172, BLUR),
     ],
+    # bot-Herinox, en las tres: saldo de consultas del mes ("$N de $N
+    # disponibles") en la cabecera.
+    #
+    # "Ventas del mes por sucursal": total del periodo, subtotal sin IVA,
+    # importe y número de notas de crédito, número de facturas en el texto y
+    # columnas Facturas, Total con IVA y Notas de crédito de la tabla (los
+    # nombres de sucursal quedan). El total (~40 px de alto) lleva dos
+    # pasadas: con una sola aún se distinguían los grupos de dígitos.
+    "bot-1-chat.png": [
+        (1036, 58, 1204, 78, BLUR),
+        (388, 188, 756, 240, BLUR),
+        (388, 188, 756, 240, BLUR),
+        (1052, 280, 1198, 302, BLUR),
+        (516, 323, 538, 343, BLUR),
+        (1062, 322, 1198, 344, BLUR),
+        (419, 371, 454, 391, BLUR),
+        (640, 466, 692, 752, BLUR),
+        (818, 466, 954, 752, BLUR),
+        (1068, 466, 1182, 752, BLUR),
+    ],
+    # "Existencia de un artículo": nombre del esquema de SAP en las dos líneas
+    # "Fuente", número de OC de la pregunta siguiente y la línea cortada al pie
+    # con el nombre y usuario de quien la capturó. Artículo, almacén y
+    # existencias quedan.
+    "bot-2-chat.png": [
+        (1036, 58, 1204, 78, BLUR),
+        (543, 225, 732, 243, BLUR),
+        (543, 641, 732, 659, BLUR),
+        (1096, 700, 1176, 722, BLUR),
+        (388, 757, 1200, 779, BLUR),
+    ],
+    # Pantalla de inicio: solo el saldo de la cabecera.
+    "bot-3-inicio.png": [
+        (1036, 58, 1204, 78, BLUR),
+    ],
+    # Pagos, lista agrupada por cuenta: número de la cuenta bancaria y total en
+    # pesos del grupo ("N pagos" queda), columnas Importe y Cliente/concepto
+    # (ordenantes, conceptos y referencias) y el folio de SAP bajo cada
+    # "Registrado". Fecha, forma de pago, banco, sucursal, días y estados
+    # quedan.
+    "pagos-1-depositos.png": [
+        (416, 106, 516, 128, BLUR),
+        (1440, 105, 1562, 128, BLUR),
+        (408, 140, 504, 900, BLUR),
+        (512, 140, 880, 900, BLUR),
+        *[(1444, y - 10, 1545, y + 10, BLUR) for y in (175, 231, 348, 404, 459, 515, 571, 627, 683, 799)],
+    ],
+    # Detalle de un abono conciliado:
+    #  - Lista atenuada del fondo: número de cuenta e importes y clientes.
+    #  - Cabecera: importe (texto grande, dos pasadas), ordenante y concepto
+    #    (con referencia).
+    #  - "En SAP": folio del pago, cliente con su código, importe, usuario que
+    #    capturó, folio e importe de la factura aplicada. Sucursal, fecha,
+    #    medio y "Cómo se concilió" quedan.
+    #  - "En el banco": ordenante, cuenta CLABE del ordenante, RFC, concepto y
+    #    referencia. Cuenta (banco), fecha y forma de pago quedan.
+    "pagos-2-conciliacion.png": [
+        (416, 106, 516, 128, BLUR),
+        (408, 140, 820, 900, BLUR),
+        (848, 74, 1034, 112, BLUR),
+        (848, 74, 1034, 112, BLUR),
+        (848, 114, 1200, 138, BLUR),
+        (848, 142, 1030, 164, BLUR),
+        (848, 374, 962, 396, BLUR),
+        (848, 422, 1150, 464, BLUR),
+        (1204, 422, 1294, 444, BLUR),
+        (1204, 543, 1250, 563, BLUR),
+        (848, 614, 960, 636, BLUR),
+        (1464, 614, 1556, 636, BLUR),
+        (1204, 790, 1506, 812, BLUR),
+        (848, 840, 1020, 862, BLUR),
+        (1204, 840, 1340, 862, BLUR),
+        (848, 885, 1030, 900, BLUR),
+        (1204, 885, 1280, 900, BLUR),
+    ],
+    # Resumen del tablero de abonos: importes MXN/USD bajo "Pendientes",
+    # importes de la línea "N pagos · se muestran N", y de la lista: número de
+    # cuenta, total del grupo, importes, clientes y folios de SAP. Los conteos
+    # de las tarjetas, filtros y estados quedan.
+    "pagos-3-resumen.png": [
+        (292, 228, 440, 268, BLUR),
+        (502, 570, 782, 592, BLUR),
+        (416, 658, 516, 680, BLUR),
+        (1440, 657, 1562, 680, BLUR),
+        (408, 692, 504, 900, BLUR),
+        (512, 692, 880, 900, BLUR),
+        (1444, 717, 1545, 737, BLUR),
+        (1444, 773, 1545, 793, BLUR),
+        (1444, 888, 1545, 900, BLUR),
+    ],
+    # Listas de Precios, inicio: nombre del proveedor de la lista de acero
+    # inoxidable en el título de la verificación y en el encabezado de la
+    # columna de sucursales. El tipo de cambio y las sucursales quedan.
+    "precios-1-inicio.png": [
+        (169, 506, 260, 528, BLUR),
+        (1215, 371, 1293, 389, BLUR),
+    ],
+    # precios-2-listas.png: conteos de cambios y estado de carga en SAP por
+    # sucursal; sin datos sensibles, no lleva cajas.
+    #
+    # Variaciones ("Suben"): columna "Precio en SAP → Precio nuevo". Artículo,
+    # descripción, sucursal, Δ % y motivo quedan.
+    "precios-3-variaciones.png": [
+        (812, 400, 1022, 900, BLUR),
+    ],
+    # GLPI, casos: columna Título (muchos llevan nombres de personas o de
+    # terceros) y columnas Solicitante y Asignado a. Contadores, estado,
+    # fechas, prioridad, categoría y tiempo en resolver quedan.
+    "glpi-1-tickets.png": [
+        (140, 305, 482, 737, BLUR),
+        (986, 305, 1286, 737, BLUR),
+    ],
+    # Inventario de computadoras: columnas Nombre (nombre del equipo), Número
+    # de serial y Usuario. Entidad, estado, fabricante, tipo, modelo,
+    # ubicación y fecha quedan.
+    "glpi-2-activos.png": [
+        (116, 172, 206, 830, BLUR),
+        (484, 172, 662, 830, BLUR),
+        (1386, 172, 1545, 830, BLUR),
+    ],
+    # Licencias: fragmento final de la clave ("…XXXX") en el nombre de cada
+    # licencia; "Microsoft Office 2016 – clave", entidad y programa quedan.
+    "glpi-3-licencias.png": [
+        (290, 158, 342, 642, BLUR),
+    ],
+    # melanoma-*.png: demo local con imágenes de ejemplo del ISIC 2020
+    # Challenge Dataset (CC BY-NC 4.0); sin censura.
 }
 
 SCREENSHOTS: list[tuple[str, str]] = [
@@ -172,14 +323,26 @@ SCREENSHOTS: list[tuple[str, str]] = [
     ("reporte-ventas-2-presupuesto.jpg", "sales-2-budget"),
     ("reporte-ventas-3-vs-anio.jpg", "sales-3-yoy"),
     ("reporte-ventas-4-movil.jpg", "sales-4-mobile"),
-    ("cotizaciones-1-tablero.jpg", "quotes-1-dashboard"),
-    ("cotizaciones-2-pedido-oc.jpg", "quotes-2-order-po"),
-    ("cotizaciones-3-solicitudes.jpg", "quotes-3-requests"),
+    ("cotizaciones-1-tablero.png", "quotes-1-dashboard"),
+    ("cotizaciones-2-pedido-oc.png", "quotes-2-order-po"),
+    ("cotizaciones-3-solicitudes.png", "quotes-3-requests"),
     ("cotizaciones-4-notificaciones.jpg", "quotes-4-notifications"),
     ("cotizaciones-5-movil.jpg", "quotes-5-mobile"),
-    ("auto-precios.png", "pricing"),
-    ("generador-codigos..png", "codegen"),
-    ("ordenes-compra.png", "purchase-orders"),
+    ("bot-1-chat.png", "bot-1-chat"),
+    ("bot-2-chat.png", "bot-2-chat"),
+    ("bot-3-inicio.png", "bot-3-home"),
+    ("pagos-1-depositos.png", "payments-1-deposits"),
+    ("pagos-2-conciliacion.png", "payments-2-reconciliation"),
+    ("pagos-3-resumen.png", "payments-3-summary"),
+    ("precios-1-inicio.png", "pricing-1-home"),
+    ("precios-2-listas.png", "pricing-2-lists"),
+    ("precios-3-variaciones.png", "pricing-3-variations"),
+    ("glpi-1-tickets.png", "glpi-1-tickets"),
+    ("glpi-2-activos.png", "glpi-2-assets"),
+    ("glpi-3-licencias.png", "glpi-3-licenses"),
+    ("melanoma-1-inicio.png", "melanoma-1-home"),
+    ("melanoma-2-resultado.png", "melanoma-2-result"),
+    ("melanoma-3-resultado.png", "melanoma-3-result"),
 ]
 
 
