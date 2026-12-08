@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { CONSTELLATION_TECHNOLOGIES } from '../content/constellation'
+import { createConstellationIntro } from './constellationIntro'
+import type { ConstellationIntro, IntroBox } from './constellationIntro'
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 // Mismo criterio que el breakpoint md: de Tailwind, para que el motor y el
@@ -55,6 +57,14 @@ const ZONE_MIN_FADE = 0.4 // opacidad mínima en el interior de la zona (~40% de
 const ZONE_FEATHER = 90 // px de transición suave en los bordes
 const ZONE_PADDING = 6 // margen ceñido alrededor del rect medido del texto
 
+// ── Intro: galaxia espiral que se dispersa en la constelación ──
+// Se reproduce en cada carga de la página; con reduced-motion no existe.
+// Cambios de tamaño pequeños a media intro (barra de desplazamiento, carga de
+// fuentes) no la interrumpen; uno grande (rotar el teléfono) la termina.
+const INTRO_RESIZE_TOLERANCE = 0.15
+const INTRO_PARTICLES_DESKTOP = 3200
+const INTRO_PARTICLES_MOBILE = 1500
+
 interface ConstellationNode {
   label: string
   x: number
@@ -83,7 +93,9 @@ interface ExclusionZone {
 
 interface ThemeStyle {
   accent: string
+  accent2: string
   muted: string
+  text: string
   fontMono: string
 }
 
@@ -91,7 +103,9 @@ function readThemeStyle(): ThemeStyle {
   const styles = getComputedStyle(document.documentElement)
   return {
     accent: styles.getPropertyValue('--accent').trim(),
+    accent2: styles.getPropertyValue('--accent-2').trim(),
     muted: styles.getPropertyValue('--text-muted').trim(),
+    text: styles.getPropertyValue('--text').trim(),
     fontMono: styles.getPropertyValue('--font-mono').trim(),
   }
 }
@@ -146,6 +160,38 @@ export function Constellation({ hostRef, textRef }: ConstellationProps) {
     let wanderClock = 0
     let resizeTimer = 0
     let disposed = false
+    let intro: ConstellationIntro | null = null
+
+    const finishIntro = () => {
+      intro = null
+    }
+
+    // Área de la intro: a la derecha del texto en desktop; en móvil, arriba.
+    const introBox = (): IntroBox => {
+      if (zone) {
+        // La zona incluye el resplandor del texto: se acota para no salir del canvas.
+        const left = Math.min(Math.max(zone.x1 + width * 0.02, width * 0.48), width * 0.53)
+        const right = width * 0.97
+        return { x: left, y: height * 0.15, w: Math.max(240, right - left), h: height * 0.7 }
+      }
+      // Móvil: el espacio libre entre el header y la primera línea de texto.
+      const top = Math.max(height * 0.06, 56)
+      let textTop = top + Math.min(height * 0.3, width * 0.78)
+      const textBlock = textRef.current
+      if (textBlock) {
+        const canvasTop = canvas.getBoundingClientRect().top
+        for (const child of Array.from(textBlock.children)) {
+          if (!child.textContent?.trim()) continue
+          textTop = Math.min(textTop, child.getBoundingClientRect().top - canvasTop - 12)
+        }
+      }
+      return {
+        x: width * 0.04,
+        y: top,
+        w: width * 0.92,
+        h: Math.max(120, textTop - top),
+      }
+    }
 
     // Atenuación gradual dentro de la zona del texto: 1 fuera, baja con
     // smoothstep hasta ZONE_MIN_FADE en el interior profundo.
@@ -241,6 +287,8 @@ export function Constellation({ hostRef, textRef }: ConstellationProps) {
     const draw = () => {
       ctx.clearRect(0, 0, width, height)
       const { accent, muted, fontMono } = theme
+      // Durante la intro la constelación aparece con la dispersión final.
+      const reveal = intro ? intro.reveal : 1
 
       let maxT = 0
       for (const node of nodes) {
@@ -267,7 +315,7 @@ export function Constellation({ hostRef, textRef }: ConstellationProps) {
           const closeness = 1 - distance / linkDistance
           const fade = Math.min(a.fade, b.fade)
           ctx.strokeStyle = muted
-          ctx.globalAlpha = LINK_ALPHA * closeness * fade * (1 - FOCUS_DIM * maxT)
+          ctx.globalAlpha = LINK_ALPHA * closeness * fade * (1 - FOCUS_DIM * maxT) * reveal
           ctx.beginPath()
           ctx.moveTo(a.x + a.ox, a.y + a.oy)
           ctx.lineTo(b.x + b.ox, b.y + b.oy)
@@ -296,7 +344,7 @@ export function Constellation({ hostRef, textRef }: ConstellationProps) {
           ctx.fill()
         }
         const base = node.baseAlpha * node.fade * (1 - FOCUS_DIM * maxT * (1 - node.t))
-        ctx.globalAlpha = Math.max(base, node.t * Math.max(node.fade, 0.6))
+        ctx.globalAlpha = Math.max(base, node.t * Math.max(node.fade, 0.6)) * reveal
         ctx.beginPath()
         ctx.arc(x, y, node.radius + HOVER_RADIUS_BOOST * node.t, 0, Math.PI * 2)
         ctx.fill()
@@ -323,6 +371,7 @@ export function Constellation({ hostRef, textRef }: ConstellationProps) {
         ctx.fillText(node.label, labelX, labelY)
       }
       ctx.globalAlpha = 1
+      intro?.draw(ctx, zoneFade)
     }
 
     const step = (dt: number) => {
@@ -401,7 +450,7 @@ export function Constellation({ hostRef, textRef }: ConstellationProps) {
         node.oy += (targetOy - node.oy) * ease
       }
 
-      hoveredIndex = pointerInCanvas ? findNodeAt(px, py, HIT_RADIUS) : -1
+      hoveredIndex = pointerInCanvas && !intro ? findNodeAt(px, py, HIT_RADIUS) : -1
       // Resaltado táctil temporal cuando no hay hover de ratón.
       if (touchIndex !== -1) {
         if (performance.now() < touchUntil && touchIndex < nodes.length) {
@@ -410,6 +459,13 @@ export function Constellation({ hostRef, textRef }: ConstellationProps) {
           }
         } else {
           touchIndex = -1
+        }
+      }
+
+      if (intro) {
+        intro.step(dt, nodes, { x: px, y: py, active: pointerInCanvas })
+        if (intro.done) {
+          finishIntro()
         }
       }
 
@@ -480,6 +536,20 @@ export function Constellation({ hostRef, textRef }: ConstellationProps) {
           node.x = clamp(EDGE_MARGIN, width - EDGE_MARGIN, (node.x * width) / prevWidth)
           node.y = clamp(EDGE_MARGIN, height - EDGE_MARGIN, (node.y * height) / prevHeight)
         }
+      }
+      // La intro arranca con el primer tamaño real; si el canvas cambia mucho
+      // de tamaño a media intro, se salta directo a la constelación.
+      const bigResize =
+        Math.abs(width - prevWidth) > prevWidth * INTRO_RESIZE_TOLERANCE ||
+        Math.abs(height - prevHeight) > prevHeight * INTRO_RESIZE_TOLERANCE
+      if (prevWidth === 0 && !reducedMotion) {
+        intro = createConstellationIntro(
+          introBox(),
+          desktop ? INTRO_PARTICLES_DESKTOP : INTRO_PARTICLES_MOBILE,
+          theme,
+        )
+      } else if (intro && bigResize) {
+        finishIntro()
       }
       // Umbral de enlace ligado al espaciado medio real de la red.
       linkDistance = clamp(
