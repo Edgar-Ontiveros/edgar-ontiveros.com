@@ -8,7 +8,7 @@ import { Section, revealStaggerClasses } from '../components/Section'
 import { TechChips } from '../components/TechChips'
 import { liftWithinClasses } from '../lib/motion'
 import { useSpotlight } from '../hooks/useSpotlight'
-import { PROJECTS } from '../content/projects'
+import { MAIN_PROJECTS, PROJECTS } from '../content/projects'
 import type { ProjectScreenshot } from '../content/projects'
 import type { SiteContent } from '../content/types'
 
@@ -118,8 +118,6 @@ interface RotatingThumbnailProps {
   alts: string[]
   offsetMs: number
   reducedMotion: boolean
-  /** Tarjeta destacada: en escritorio la miniatura llena el alto de la tarjeta. */
-  featured: boolean
 }
 
 /**
@@ -131,13 +129,7 @@ interface RotatingThumbnailProps {
  * imagen queda fija. La rotación se pausa fuera del viewport y con la
  * pestaña oculta (mismo patrón que la constelación del hero).
  */
-function RotatingThumbnail({
-  shots,
-  alts,
-  offsetMs,
-  reducedMotion,
-  featured,
-}: RotatingThumbnailProps) {
+function RotatingThumbnail({ shots, alts, offsetMs, reducedMotion }: RotatingThumbnailProps) {
   const hostRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const rotating = shots.length > 1 && !reducedMotion
@@ -198,9 +190,7 @@ function RotatingThumbnail({
   return (
     <div
       ref={hostRef}
-      className={`relative aspect-2/1 w-full overflow-hidden bg-background transition-opacity duration-200 group-hover:opacity-85 motion-reduce:transition-none ${
-        featured ? 'lg:aspect-auto lg:h-full' : ''
-      }`}
+      className="relative aspect-2/1 w-full overflow-hidden bg-background transition-opacity duration-200 group-hover:opacity-85 motion-reduce:transition-none"
     >
       {visibleShots.map((shot, index) => {
         const isActive = index === active
@@ -270,20 +260,21 @@ export function Projects({ content }: ProjectsProps) {
         {projects.subtitle}
       </p>
 
-      {/* El primer proyecto va destacado a todo lo ancho y el resto en una
-          retícula compacta (1 → 2 → 3 columnas); la descripción completa de
-          cada uno se lee en la ventana de detalles. */}
-      <ul role="list" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Dos niveles: los principales en tarjetas medianas (2 por fila) y el
+          resto compactas (3 por fila), sobre una base de 6 columnas. En tablet
+          todas van de dos en dos. La descripción completa de cada proyecto se
+          lee en la ventana de detalles. */}
+      <ul role="list" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
         {PROJECTS.map((project, index) => {
           const texts = projects.items[project.id]
-          const featured = index === 0
+          const main = index < MAIN_PROJECTS
           const landscapeIndexes = project.screenshots
             .map((shot, shotIndex) => (isLandscape(shot) ? shotIndex : -1))
             .filter((shotIndex) => shotIndex >= 0)
           // Sin ninguna horizontal (no ocurre hoy) la miniatura es la primera.
           const thumbIndexes = landscapeIndexes.length > 0 ? landscapeIndexes : [0]
           return (
-            <li key={project.id} className={featured ? 'col-span-full' : 'h-full'}>
+            <li key={project.id} className={`h-full ${main ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
               {/* El reveal (stagger) va en el wrapper y el lift/spotlight en
                   el article: sus transiciones de transform no se mezclan. */}
               <div
@@ -292,9 +283,7 @@ export function Projects({ content }: ProjectsProps) {
               >
                 <article
                   onMouseMove={onSpotlightMove}
-                  className={`spotlight-host relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface ${
-                    featured ? 'lg:min-h-88 lg:flex-row' : ''
-                  } ${liftWithinClasses}`}
+                  className={`spotlight-host relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface ${liftWithinClasses}`}
                 >
                   <button
                     type="button"
@@ -304,9 +293,7 @@ export function Projects({ content }: ProjectsProps) {
                     onClick={() => openViewer(index)}
                     aria-haspopup="dialog"
                     aria-label={`${projects.viewScreenshots}: ${texts.name}`}
-                    className={`group block w-full border-b border-border ${
-                      featured ? 'lg:w-3/5 lg:shrink-0 lg:border-r lg:border-b-0' : ''
-                    }`}
+                    className="group block w-full border-b border-border"
                   >
                     {/* Proporción fija ~2:1 + object-cover: la retícula queda
                       pareja sin deformar la imagen. El aria-label del botón
@@ -318,14 +305,11 @@ export function Projects({ content }: ProjectsProps) {
                       )}
                       offsetMs={(index % ROTATION_STAGGER_STEPS) * ROTATION_STAGGER_MS}
                       reducedMotion={reducedMotion}
-                      featured={featured}
                     />
                   </button>
-                  <div
-                    className={`flex flex-1 flex-col p-5 ${featured ? 'sm:p-6 lg:justify-center lg:p-8' : ''}`}
-                  >
+                  <div className={`flex flex-1 flex-col p-5 ${main ? 'sm:p-6' : ''}`}>
                     <h3
-                      className={`font-display font-semibold ${featured ? 'text-xl sm:text-2xl' : 'text-lg leading-snug'}`}
+                      className={`font-display font-semibold ${main ? 'text-xl' : 'text-lg leading-snug'}`}
                     >
                       {texts.name}
                     </h3>
@@ -337,14 +321,14 @@ export function Projects({ content }: ProjectsProps) {
                       </span>
                     )}
                     <p
-                      className={`mt-2 leading-relaxed text-muted ${featured ? 'sm:mt-3' : 'text-sm'}`}
+                      className={`mt-2 leading-relaxed text-muted ${main ? 'text-sm sm:text-base' : 'text-sm'}`}
                     >
                       {texts.summary}
                     </p>
                     <TechChips
                       technologies={project.technologies}
-                      limit={featured ? undefined : COMPACT_CHIPS}
-                      className={featured ? 'pt-5' : 'mt-auto pt-4'}
+                      limit={main ? undefined : COMPACT_CHIPS}
+                      className="mt-auto pt-4"
                     />
                     <div className="mt-5 flex flex-wrap items-center gap-2">
                       <ProjectLinks project={project} name={texts.name} texts={projects} />

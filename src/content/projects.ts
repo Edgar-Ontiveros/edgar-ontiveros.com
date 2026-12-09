@@ -19,15 +19,15 @@
  */
 export const PROJECT_IDS = [
   'quotes',
-  'sales-reporting',
+  'melanoma',
   'bot',
+  'sales-reporting',
   'payments',
   'receivables',
-  'landing',
   'pricing',
   'attendance',
+  'landing',
   'glpi',
-  'melanoma',
 ] as const
 
 export type ProjectId = (typeof PROJECT_IDS)[number]
@@ -84,6 +84,10 @@ function screenshot(
     largeHeight: height,
   }
 }
+
+/** Los primeros van en tarjetas medianas (2 por fila); el resto, compactas
+    (3 por fila). */
+export const MAIN_PROJECTS = 4
 
 export const PROJECTS: Project[] = [
   {
@@ -154,6 +158,56 @@ export const PROJECTS: Project[] = [
     internal: true,
   },
   {
+    id: 'melanoma',
+    technologies: ['PyTorch', 'timm', 'ONNX Runtime', 'FastAPI', 'React + TypeScript', 'Docker'],
+    screenshots: [
+      screenshot(
+        'melanoma-1-home',
+        'data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJZwAAXKPSWrcm6DhPQAAA/vI4n8/gdiR9Vm05rHatt9vuRl/HIwxv95Bg8nyBtm+UIxRRf1RZrOf4UiAoAA==',
+      ),
+      screenshot(
+        'melanoma-2-result',
+        'data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJaACdACHf7cPppdYDArmAAP7uOtwEIGnD+QkhGd4hw1Rp9uwrclq0opC+9m7/L4GovunOD6AHIQK6yaqszF6BYmaG8lqioSSpX93m5BJHsGAA',
+      ),
+      screenshot(
+        'melanoma-3-result',
+        'data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoYAA4APt1cpkyopSOiMAgBEBuJYwDE98ADA1o8h4mDeeX6AAD+7eG0b4EM02hKfHkDN3agoj/ntxBZRallN9xNkfWvo8lCzKYQjYQ4jz2xx74b75vB5aA+T6AAAA==',
+      ),
+    ],
+    repo: 'https://github.com/Edgar-Ontiveros/melanoma-detection',
+    repoVisibility: 'public',
+    internal: false,
+  },
+  {
+    id: 'bot',
+    technologies: [
+      'FastAPI',
+      'Claude API',
+      'SAP HANA (hdbcli)',
+      'PostgreSQL',
+      'React + TypeScript',
+      'AWS',
+    ],
+    screenshots: [
+      screenshot(
+        'bot-1-chat',
+        'data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABQAwCdASoYAA4APt1cpkyopSOiMAgBEBuJaQAAetDwuZYAAAD+8RWO6rReUERNAJIWbAvskAPpyymAAAA=',
+      ),
+      screenshot(
+        'bot-2-chat',
+        'data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoYAA4APt1apkyopSOiMAgBEBuJaQAAetHiyeEQAAD+8RWxpK5dGrZYz5tTc+7qsAgAAA==',
+      ),
+      screenshot(
+        'bot-3-home',
+        'data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAgCdASoYAA4APt1cpkyopSOiMAgBEBuJaQAAetCIAAD+8TdMyoxfYlAAAA==',
+      ),
+    ],
+    repo: 'https://github.com/Edgar-Ontiveros/bot-Herinox',
+    repoVisibility: 'private',
+    demo: 'https://bot.appsherinox.com/',
+    internal: true,
+  },
+  {
     id: 'sales-reporting',
     technologies: [
       'FastAPI',
@@ -208,35 +262,6 @@ export const PROJECTS: Project[] = [
     repo: 'https://github.com/Edgar-Ontiveros/ventas-proyecto',
     repoVisibility: 'private',
     demo: 'https://ventas.appsherinox.com/',
-    internal: true,
-  },
-  {
-    id: 'bot',
-    technologies: [
-      'FastAPI',
-      'Claude API',
-      'SAP HANA (hdbcli)',
-      'PostgreSQL',
-      'React + TypeScript',
-      'AWS',
-    ],
-    screenshots: [
-      screenshot(
-        'bot-1-chat',
-        'data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABQAwCdASoYAA4APt1cpkyopSOiMAgBEBuJaQAAetDwuZYAAAD+8RWO6rReUERNAJIWbAvskAPpyymAAAA=',
-      ),
-      screenshot(
-        'bot-2-chat',
-        'data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoYAA4APt1apkyopSOiMAgBEBuJaQAAetHiyeEQAAD+8RWxpK5dGrZYz5tTc+7qsAgAAA==',
-      ),
-      screenshot(
-        'bot-3-home',
-        'data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAgCdASoYAA4APt1cpkyopSOiMAgBEBuJaQAAetCIAAD+8TdMyoxfYlAAAA==',
-      ),
-    ],
-    repo: 'https://github.com/Edgar-Ontiveros/bot-Herinox',
-    repoVisibility: 'private',
-    demo: 'https://bot.appsherinox.com/',
     internal: true,
   },
   {
@@ -302,34 +327,6 @@ export const PROJECTS: Project[] = [
     internal: true,
   },
   {
-    id: 'landing',
-    technologies: ['Laravel', 'PHP', 'MySQL', 'JavaScript', 'Docker'],
-    screenshots: [
-      screenshot(
-        'landing-1-home',
-        'data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQAwCdASoYAA4APt1cpkyopSOiMAgBEBuJYwCdFQgAcVyJPAFd9nAA/ie4wiPvOeSzc6nhSsr0LsdWa+guOnzyigqXjIUSaB05QDv5/rzUSOomFOSJqmlp2+hHMUG1Mngt6k1n5MjvsAicH5eClg1Wah1TMjlb/11LwtVGvzXXVEo8JhZ+PPOSAAA=',
-      ),
-      screenshot(
-        'landing-2-products',
-        'data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoYAA4APt1apkyopSOiMAgBEBuJQBdgBDv7mg2CrrKT0yQAAP7rgj4v7mhk7QDRQFffbRM5rnCFO3w6PYn2sl8ZwR5bzRMa7rUeEo03blswW4n/5sv+BTolCot1P+MI209z4Vs19uFOP2Basg34b+uDd8CXKkdCdTfXUNkOBjAgIjLFW50AAA==',
-      ),
-      screenshot(
-        'landing-3-branches',
-        'data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQAwCdASoYAA4APt1apkyopSOiMAgBEBuJZQC7AB5UDG6f/41AAP7JccdJLXVEpukYgOO7CNKwMggRY9Pnl4gM40O2QlztWnolKtK3uSi4qcSto2THxT0O5ABlcPtXRdwK2OXGL1snJSqLIAA=',
-      ),
-      screenshot(
-        'landing-4-mobile',
-        'data:image/webp;base64,UklGRl4BAABXRUJQVlA4IFIBAABwCACdASoYADQAPt1YpU0opKOiMBgMARAbiWIAuzOYx7RgDl1MtV875SFym5VvK4zqeuM8mHO5RJVUvm0pnIiHfV900oApDDLtBggAAP71GB4yD0yqwPgCu6lWqJd5b8wXoZgN12dOm8H3KQV29D+rmoDc81Yje1uJZRBmkMRx90nYmoLjrKvIS7G3BaW1i1ETqZd1E+yF4jfgeSa03kXnmzvHgCnYVcBHXGVaax3lZvaJnfF9DmDTsZRbmLFAo6Ze0tFcso4kCPz/BgKnNTVHQc5xfAvHAEF/StTdK43pUet9a6YR3/Dkn6huKvFZnGjaGivDjGKqcMwnoMo42E4JOo+a8bjDCBw/CwSVw35sAf53duaRy1IGa7OBpdDSrP1J3pnn4hp3tB/9rMENxnygn/r/vlL3eYnyjK0V/wUNxMLCmG7ugY1EwJHHW5ourAAAAA==',
-        780,
-        1688,
-      ),
-    ],
-    repo: 'https://github.com/Edgar-Ontiveros/landing-herinox',
-    repoVisibility: 'private',
-    demo: 'https://www.herinox.com.mx/',
-    internal: false,
-  },
-  {
     id: 'pricing',
     technologies: ['FastAPI', 'PostgreSQL', 'SAP HANA (hdbcli)', 'Pandas', 'React', 'AWS'],
     screenshots: [
@@ -387,6 +384,34 @@ export const PROJECTS: Project[] = [
     internal: true,
   },
   {
+    id: 'landing',
+    technologies: ['Laravel', 'PHP', 'MySQL', 'JavaScript', 'Docker'],
+    screenshots: [
+      screenshot(
+        'landing-1-home',
+        'data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQAwCdASoYAA4APt1cpkyopSOiMAgBEBuJYwCdFQgAcVyJPAFd9nAA/ie4wiPvOeSzc6nhSsr0LsdWa+guOnzyigqXjIUSaB05QDv5/rzUSOomFOSJqmlp2+hHMUG1Mngt6k1n5MjvsAicH5eClg1Wah1TMjlb/11LwtVGvzXXVEo8JhZ+PPOSAAA=',
+      ),
+      screenshot(
+        'landing-2-products',
+        'data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoYAA4APt1apkyopSOiMAgBEBuJQBdgBDv7mg2CrrKT0yQAAP7rgj4v7mhk7QDRQFffbRM5rnCFO3w6PYn2sl8ZwR5bzRMa7rUeEo03blswW4n/5sv+BTolCot1P+MI209z4Vs19uFOP2Basg34b+uDd8CXKkdCdTfXUNkOBjAgIjLFW50AAA==',
+      ),
+      screenshot(
+        'landing-3-branches',
+        'data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQAwCdASoYAA4APt1apkyopSOiMAgBEBuJZQC7AB5UDG6f/41AAP7JccdJLXVEpukYgOO7CNKwMggRY9Pnl4gM40O2QlztWnolKtK3uSi4qcSto2THxT0O5ABlcPtXRdwK2OXGL1snJSqLIAA=',
+      ),
+      screenshot(
+        'landing-4-mobile',
+        'data:image/webp;base64,UklGRl4BAABXRUJQVlA4IFIBAABwCACdASoYADQAPt1YpU0opKOiMBgMARAbiWIAuzOYx7RgDl1MtV875SFym5VvK4zqeuM8mHO5RJVUvm0pnIiHfV900oApDDLtBggAAP71GB4yD0yqwPgCu6lWqJd5b8wXoZgN12dOm8H3KQV29D+rmoDc81Yje1uJZRBmkMRx90nYmoLjrKvIS7G3BaW1i1ETqZd1E+yF4jfgeSa03kXnmzvHgCnYVcBHXGVaax3lZvaJnfF9DmDTsZRbmLFAo6Ze0tFcso4kCPz/BgKnNTVHQc5xfAvHAEF/StTdK43pUet9a6YR3/Dkn6huKvFZnGjaGivDjGKqcMwnoMo42E4JOo+a8bjDCBw/CwSVw35sAf53duaRy1IGa7OBpdDSrP1J3pnn4hp3tB/9rMENxnygn/r/vlL3eYnyjK0V/wUNxMLCmG7ugY1EwJHHW5ourAAAAA==',
+        780,
+        1688,
+      ),
+    ],
+    repo: 'https://github.com/Edgar-Ontiveros/landing-herinox',
+    repoVisibility: 'private',
+    demo: 'https://www.herinox.com.mx/',
+    internal: false,
+  },
+  {
     id: 'glpi',
     technologies: ['GLPI', 'AWS', 'Docker', 'MariaDB', 'GitHub Actions', 'Python'],
     screenshots: [
@@ -407,26 +432,5 @@ export const PROJECTS: Project[] = [
     repoVisibility: 'private',
     demo: 'https://soporte.appsherinox.com/',
     internal: true,
-  },
-  {
-    id: 'melanoma',
-    technologies: ['PyTorch', 'timm', 'ONNX Runtime', 'FastAPI', 'React + TypeScript', 'Docker'],
-    screenshots: [
-      screenshot(
-        'melanoma-1-home',
-        'data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoYAA4APt1apkyopSOiMAgBEBuJZwAAXKPSWrcm6DhPQAAA/vI4n8/gdiR9Vm05rHatt9vuRl/HIwxv95Bg8nyBtm+UIxRRf1RZrOf4UiAoAA==',
-      ),
-      screenshot(
-        'melanoma-2-result',
-        'data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoYAA4APt1cpkyopSOiMAgBEBuJaACdACHf7cPppdYDArmAAP7uOtwEIGnD+QkhGd4hw1Rp9uwrclq0opC+9m7/L4GovunOD6AHIQK6yaqszF6BYmaG8lqioSSpX93m5BJHsGAA',
-      ),
-      screenshot(
-        'melanoma-3-result',
-        'data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoYAA4APt1cpkyopSOiMAgBEBuJYwDE98ADA1o8h4mDeeX6AAD+7eG0b4EM02hKfHkDN3agoj/ntxBZRallN9xNkfWvo8lCzKYQjYQ4jz2xx74b75vB5aA+T6AAAA==',
-      ),
-    ],
-    repo: 'https://github.com/Edgar-Ontiveros/melanoma-detection',
-    repoVisibility: 'public',
-    internal: false,
   },
 ]
