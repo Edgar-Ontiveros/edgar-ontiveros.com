@@ -52,59 +52,67 @@ export const es: SiteContent = {
     ],
   },
   experience: {
-    roles: [
+    companies: [
       {
         id: 'herinox',
         company: 'Herinox',
-        role: 'Machine Learning Engineer & Developer',
-        period: 'Ago 2026 – Actual',
-        location: 'México',
-        intro:
-          'Construyendo la plataforma interna de software que usan las 11 sucursales de la empresa.',
-        bullets: [
-          'Diseño y entrego herramientas internas full-stack — FastAPI, PostgreSQL y React + TypeScript — que reemplazan flujos manuales de Excel para los equipos de ventas, compras y precios.',
-          'Opero los servicios en AWS EC2 con Docker, nginx y GitHub Actions; tests, linting y chequeo de tipos condicionan cada release a producción.',
-          'Aplico ML a la operación: generación automática de códigos de artículo SAP a partir de descripciones libres (scikit-learn + fuzzy matching) y forecasting de ventas, demanda e inventario en todas las sucursales.',
-        ],
-        technologies: ['FastAPI', 'PostgreSQL', 'React', 'AWS', 'Docker', 'scikit-learn'],
-      },
-      {
-        id: 'herinox-data-scientist',
-        company: 'Herinox',
-        role: 'Data Scientist',
-        period: 'Abr 2026 – Ago 2026',
-        location: 'México',
-        bullets: [
-          'Construí dashboards de rentabilidad y herramientas de análisis de margen para 11 sucursales, procesando más de 12,000 partidas de venta al mes.',
-          'Automaticé los flujos de precios y el procesamiento de documentos SAP con Python, FastAPI y React.',
-        ],
-        technologies: ['Python', 'FastAPI', 'React'],
-      },
-      {
-        id: 'safran-manufacturing',
-        company: 'Safran Aerosystems',
-        role: 'Ingeniero de Manufactura 4.0',
-        period: 'Jul 2025 – Abr 2026',
+        period: 'Abr 2026 – Actual',
         location: 'Chihuahua, MX',
-        bullets: [
-          'Construí monitoreo en Python para líneas de producción automatizadas, señalando anomalías en datos de máquina en vivo antes de que llegaran a scrap.',
-          'Lideré un proyecto de automatización de torque eléctrico que reemplazó una operación manual de apriete — trazabilidad digitalizada y menos defectos de torque.',
+        roles: [
+          {
+            id: 'herinox',
+            role: 'Machine Learning Engineer & Developer',
+            period: 'Ago 2026 – Actual',
+            intro:
+              'Construyendo la plataforma interna de software que usan las 11 sucursales de la empresa.',
+            bullets: [
+              'Diseño y entrego herramientas internas full-stack — FastAPI, PostgreSQL y React + TypeScript — que reemplazan flujos manuales de Excel para los equipos de ventas, compras y precios.',
+              'Opero los servicios en AWS EC2 con Docker, nginx y GitHub Actions; tests, linting y chequeo de tipos condicionan cada release a producción.',
+              'Aplico ML a la operación: generación automática de códigos de artículo SAP a partir de descripciones libres (scikit-learn + fuzzy matching) y forecasting de ventas, demanda e inventario en todas las sucursales.',
+            ],
+            technologies: ['FastAPI', 'PostgreSQL', 'React', 'AWS', 'Docker', 'scikit-learn'],
+          },
+          {
+            id: 'herinox-data-scientist',
+            role: 'Data Scientist',
+            period: 'Abr 2026 – Ago 2026',
+            bullets: [
+              'Construí dashboards de rentabilidad y herramientas de análisis de margen para 11 sucursales, procesando más de 12,000 partidas de venta al mes.',
+              'Automaticé los flujos de precios y el procesamiento de documentos SAP con Python, FastAPI y React.',
+            ],
+            technologies: ['Python', 'FastAPI', 'React'],
+          },
         ],
-        technologies: ['Python', 'Industrial automation', 'Data monitoring'],
-        photo: {
-          alt: 'Estación de torque eléctrico en la línea de producción: atornillador automatizado, controlador de torque y señalización de la estación',
-          caption: 'Estación de automatización de torque eléctrico — Safran Aerosystems',
-          buttonLabel: 'Ver foto de la estación de torque eléctrico',
-        },
       },
       {
-        id: 'safran-intern',
+        id: 'safran',
         company: 'Safran Aerosystems',
-        role: 'Practicante de Ingeniería de Proyectos',
-        period: 'Dic 2024 – Jun 2025',
+        period: 'Dic 2024 – Abr 2026',
         location: 'Chihuahua, MX',
-        bullets: [
-          'Apoyé la transferencia industrial de líneas de producción desde Niort, Francia — estandarizando procesos y automatización para la nueva planta.',
+        roles: [
+          {
+            id: 'safran-manufacturing',
+            role: 'Ingeniero de Manufactura 4.0',
+            period: 'Jul 2025 – Abr 2026',
+            bullets: [
+              'Construí monitoreo en Python para líneas de producción automatizadas, señalando anomalías en datos de máquina en vivo antes de que llegaran a scrap.',
+              'Lideré un proyecto de automatización de torque eléctrico que reemplazó una operación manual de apriete — trazabilidad digitalizada y menos defectos de torque.',
+            ],
+            technologies: ['Python', 'Industrial automation', 'Data monitoring'],
+            photo: {
+              alt: 'Estación de torque eléctrico en la línea de producción: atornillador automatizado, controlador de torque y señalización de la estación',
+              caption: 'Estación de automatización de torque eléctrico — Safran Aerosystems',
+              buttonLabel: 'Ver foto de la estación de torque eléctrico',
+            },
+          },
+          {
+            id: 'safran-intern',
+            role: 'Practicante de Ingeniería de Proyectos',
+            period: 'Dic 2024 – Jun 2025',
+            bullets: [
+              'Apoyé la transferencia industrial de líneas de producción desde Niort, Francia — estandarizando procesos y automatización para la nueva planta.',
+            ],
+          },
         ],
       },
     ],

@@ -58,25 +58,32 @@ export interface SiteContent {
     }[]
   }
   experience: {
-    /** Puestos en orden cronológico inverso (el más reciente primero). */
-    roles: {
-      /** Clave para datos sin idioma (p. ej. el logo en site.orgLogos). */
+    /** Empresas, de la más reciente a la más antigua; cada una agrupa sus
+        puestos en el mismo orden. */
+    companies: {
+      /** Clave para datos sin idioma (el logo en site.orgLogos). */
       id: string
       company: string
-      role: string
+      /** Periodo total en la empresa. */
       period: string
       location: string
-      /** Línea introductoria opcional (cursiva en el doc). */
-      intro?: string
-      bullets: string[]
-      /** Tags de tecnología del doc; se omiten si el doc no los da. */
-      technologies?: string[]
-      /** Foto de proyecto opcional (los assets viven en site.rolePhotos). */
-      photo?: {
-        alt: string
-        caption: string
-        buttonLabel: string
-      }
+      roles: {
+        /** Clave para datos sin idioma (la foto en site.rolePhotos). */
+        id: string
+        role: string
+        period: string
+        /** Línea introductoria opcional (cursiva en el doc). */
+        intro?: string
+        bullets: string[]
+        /** Tags de tecnología del doc; se omiten si el doc no los da. */
+        technologies?: string[]
+        /** Foto de proyecto opcional (los assets viven en site.rolePhotos). */
+        photo?: {
+          alt: string
+          caption: string
+          buttonLabel: string
+        }
+      }[]
     }[]
   }
   projects: {

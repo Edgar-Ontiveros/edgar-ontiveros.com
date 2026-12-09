@@ -11,15 +11,13 @@ export const site = {
   cvPdf: '/cv/edgar-ontiveros-cv.pdf',
   aboutPhoto: '/images/cv-photo.webp',
   /** Logos de organizaciones (instituciones y empresas), por id de entrada
-      de education.entries / experience.roles. */
+      de education.entries / experience.companies. */
   orgLogos: {
     uach: '/logos/uach-ingenieria.webp',
     herinox: '/logos/herinox.webp',
-    'herinox-data-scientist': '/logos/herinox.webp',
-    'safran-manufacturing': '/logos/safran.webp',
-    'safran-intern': '/logos/safran.webp',
+    safran: '/logos/safran.webp',
   } as Record<string, string>,
-  /** Fotos de proyecto por id de puesto (experience.roles). El asset publicado
+  /** Fotos de proyecto por id de puesto (experience.companies[].roles). El asset publicado
       lleva el crop del doc: excluye a la persona del fondo del original. */
   rolePhotos: {
     'safran-manufacturing': {
