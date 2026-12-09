@@ -316,6 +316,11 @@ REDACTIONS: dict[str, list[Box]] = {
     ],
     # melanoma-*.png: demo local con imágenes de ejemplo del ISIC 2020
     # Challenge Dataset (CC BY-NC 4.0); sin censura.
+    #
+    # cartera-*.jpg (capturas del manual de uso) y checador-*.png (base de
+    # demostración): personas, clientes e importes inventados; sin censura.
+    #
+    # landing-*.png: sitio público www.herinox.com.mx; sin censura.
 }
 
 SCREENSHOTS: list[tuple[str, str]] = [
@@ -340,6 +345,16 @@ SCREENSHOTS: list[tuple[str, str]] = [
     ("glpi-1-tickets.png", "glpi-1-tickets"),
     ("glpi-2-activos.png", "glpi-2-assets"),
     ("glpi-3-licencias.png", "glpi-3-licenses"),
+    ("cartera-1-caratula.jpg", "receivables-1-cover"),
+    ("cartera-2-cierres.jpg", "receivables-2-closings"),
+    ("cartera-3-seguimiento.jpg", "receivables-3-mobile"),
+    ("checador-1-semana.png", "attendance-1-week"),
+    ("checador-2-tarjeta.png", "attendance-2-timecard"),
+    ("checador-3-inconsistencias.png", "attendance-3-issues"),
+    ("landing-1-portada.png", "landing-1-home"),
+    ("landing-2-productos.png", "landing-2-products"),
+    ("landing-3-sucursales.png", "landing-3-branches"),
+    ("landing-4-movil.png", "landing-4-mobile"),
     ("melanoma-1-inicio.png", "melanoma-1-home"),
     ("melanoma-2-resultado.png", "melanoma-2-result"),
     ("melanoma-3-resultado.png", "melanoma-3-result"),

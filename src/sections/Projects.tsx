@@ -2,11 +2,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { SyntheticEvent } from 'react'
 import { Lightbox } from '../components/Lightbox'
 import type { LightboxItem } from '../components/Lightbox'
-import { ExternalLinkIcon, GitHubIcon, LockIcon } from '../components/icons'
+import { ProjectDetails } from '../components/ProjectDetails'
+import { ProjectLinks } from '../components/ProjectLinks'
 import { Section, revealStaggerClasses } from '../components/Section'
-import { TechIcon } from '../components/TechIcon'
-import { showsChipIcon } from '../lib/chipIcon'
-import { liftClasses, liftWithinClasses } from '../lib/motion'
+import { TechChips } from '../components/TechChips'
+import { liftWithinClasses } from '../lib/motion'
 import { useSpotlight } from '../hooks/useSpotlight'
 import { PROJECTS } from '../content/projects'
 import type { ProjectScreenshot } from '../content/projects'
@@ -16,16 +16,15 @@ interface ProjectsProps {
   content: SiteContent
 }
 
-/** "PostgreSQL 17" → "PostgreSQL": el chip muestra la versión del doc, pero
-    el icono se resuelve por el nombre base de la marca. */
-const iconName = (tech: string) => tech.replace(/\s+\d+$/, '')
-
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 /** Cadencia de la rotación de miniaturas y duración del crossfade. */
 const ROTATION_INTERVAL_MS = 4000
 const CROSSFADE_MS = 600
 /** Desfase inicial por tarjeta: las miniaturas no cambian todas a la vez. */
 const ROTATION_STAGGER_MS = 900
+const ROTATION_STAGGER_STEPS = 4
+/** Chips visibles en las tarjetas compactas; todos salen en los detalles. */
+const COMPACT_CHIPS = 3
 
 /** Capturas aptas para la miniatura (contenedor 2:1 con object-cover): las de
     escritorio, incluidas las casi cuadradas (~0.9). Las de móvil, en retrato
@@ -89,7 +88,7 @@ function BlurUpImage({ shot, alt, hidden, reducedMotion }: BlurUpImageProps) {
           aria-hidden="true"
           width={shot.thumbWidth}
           height={shot.thumbHeight}
-          className="absolute inset-0 h-full w-full scale-110 object-cover blur-md"
+          className="absolute inset-0 h-full w-full scale-110 object-cover object-top blur-md"
         />
       )}
       <img
@@ -105,7 +104,7 @@ function BlurUpImage({ shot, alt, hidden, reducedMotion }: BlurUpImageProps) {
         data-loaded={loaded ? 'true' : 'false'}
         data-instant={instant ? 'true' : 'false'}
         style={{ transitionDuration: animated ? `${BLUR_UP_MS}ms` : '0ms' }}
-        className={`absolute inset-0 h-full w-full object-cover transition-opacity ease-out ${
+        className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity ease-out ${
           loaded ? 'opacity-100' : 'opacity-0'
         }`}
       />
@@ -119,6 +118,8 @@ interface RotatingThumbnailProps {
   alts: string[]
   offsetMs: number
   reducedMotion: boolean
+  /** Tarjeta destacada: en escritorio la miniatura llena el alto de la tarjeta. */
+  featured: boolean
 }
 
 /**
@@ -130,7 +131,13 @@ interface RotatingThumbnailProps {
  * imagen queda fija. La rotación se pausa fuera del viewport y con la
  * pestaña oculta (mismo patrón que la constelación del hero).
  */
-function RotatingThumbnail({ shots, alts, offsetMs, reducedMotion }: RotatingThumbnailProps) {
+function RotatingThumbnail({
+  shots,
+  alts,
+  offsetMs,
+  reducedMotion,
+  featured,
+}: RotatingThumbnailProps) {
   const hostRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const rotating = shots.length > 1 && !reducedMotion
@@ -191,7 +198,9 @@ function RotatingThumbnail({ shots, alts, offsetMs, reducedMotion }: RotatingThu
   return (
     <div
       ref={hostRef}
-      className="relative aspect-2/1 w-full bg-background transition-opacity duration-200 group-hover:opacity-85 motion-reduce:transition-none"
+      className={`relative aspect-2/1 w-full overflow-hidden bg-background transition-opacity duration-200 group-hover:opacity-85 motion-reduce:transition-none ${
+        featured ? 'lg:aspect-auto lg:h-full' : ''
+      }`}
     >
       {visibleShots.map((shot, index) => {
         const isActive = index === active
@@ -221,6 +230,8 @@ export function Projects({ content }: ProjectsProps) {
   const { projects } = content
   /** Visor abierto: proyecto + captura dentro de su serie. */
   const [viewer, setViewer] = useState<{ project: number; shot: number } | null>(null)
+  /** Proyecto con la ventana de detalles abierta. */
+  const [details, setDetails] = useState<number | null>(null)
   const openedFrom = useRef<number | null>(null)
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([])
   const onSpotlightMove = useSpotlight()
@@ -259,17 +270,20 @@ export function Projects({ content }: ProjectsProps) {
         {projects.subtitle}
       </p>
 
-      {/* 1 → 2 columnas: las capturas necesitan ancho para leerse. */}
-      <ul role="list" className="grid gap-6 sm:grid-cols-2">
+      {/* El primer proyecto va destacado a todo lo ancho y el resto en una
+          retícula compacta (1 → 2 → 3 columnas); la descripción completa de
+          cada uno se lee en la ventana de detalles. */}
+      <ul role="list" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {PROJECTS.map((project, index) => {
           const texts = projects.items[project.id]
+          const featured = index === 0
           const landscapeIndexes = project.screenshots
             .map((shot, shotIndex) => (isLandscape(shot) ? shotIndex : -1))
             .filter((shotIndex) => shotIndex >= 0)
           // Sin ninguna horizontal (no ocurre hoy) la miniatura es la primera.
           const thumbIndexes = landscapeIndexes.length > 0 ? landscapeIndexes : [0]
           return (
-            <li key={project.id} className="h-full">
+            <li key={project.id} className={featured ? 'col-span-full' : 'h-full'}>
               {/* El reveal (stagger) va en el wrapper y el lift/spotlight en
                   el article: sus transiciones de transform no se mezclan. */}
               <div
@@ -278,7 +292,9 @@ export function Projects({ content }: ProjectsProps) {
               >
                 <article
                   onMouseMove={onSpotlightMove}
-                  className={`spotlight-host relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface ${liftWithinClasses}`}
+                  className={`spotlight-host relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface ${
+                    featured ? 'lg:min-h-88 lg:flex-row' : ''
+                  } ${liftWithinClasses}`}
                 >
                   <button
                     type="button"
@@ -288,7 +304,9 @@ export function Projects({ content }: ProjectsProps) {
                     onClick={() => openViewer(index)}
                     aria-haspopup="dialog"
                     aria-label={`${projects.viewScreenshots}: ${texts.name}`}
-                    className="group block w-full border-b border-border"
+                    className={`group block w-full border-b border-border ${
+                      featured ? 'lg:w-3/5 lg:shrink-0 lg:border-r lg:border-b-0' : ''
+                    }`}
                   >
                     {/* Proporción fija ~2:1 + object-cover: la retícula queda
                       pareja sin deformar la imagen. El aria-label del botón
@@ -298,87 +316,48 @@ export function Projects({ content }: ProjectsProps) {
                       alts={thumbIndexes.map(
                         (shotIndex) => texts.screenshots[shotIndex]?.alt ?? texts.name,
                       )}
-                      offsetMs={index * ROTATION_STAGGER_MS}
+                      offsetMs={(index % ROTATION_STAGGER_STEPS) * ROTATION_STAGGER_MS}
                       reducedMotion={reducedMotion}
+                      featured={featured}
                     />
                   </button>
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                      <h3 className="font-display text-lg font-semibold">{texts.name}</h3>
-                      {/* La etiqueta solo aparece cuando NO hay ningún enlace
-                        que la sustituya. */}
-                      {project.internal && !project.repo && !project.demo && (
-                        <span className="rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-xs whitespace-nowrap text-muted">
-                          {projects.internalTag}
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                      {texts.description}
-                    </p>
-                    <p className="mt-2 font-mono text-xs leading-relaxed text-muted">
-                      {texts.detail}
-                    </p>
-                    <ul role="list" className="mt-auto flex flex-wrap gap-2 pt-5">
-                      {project.technologies.map((tech) => (
-                        <li
-                          key={tech}
-                          className="flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted"
-                        >
-                          {showsChipIcon(iconName(tech)) && (
-                            <TechIcon name={iconName(tech)} className="h-3.5 w-3.5" />
-                          )}
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-                    {(project.repo || project.demo) && (
-                      <div className="mt-5 flex flex-wrap gap-3">
-                        {project.repo && (
-                          <a
-                            href={project.repo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={
-                              project.repoVisibility === 'private'
-                                ? `${projects.viewRepo}: ${texts.name} (${projects.privateRepo})`
-                                : `${projects.viewRepo}: ${texts.name}`
-                            }
-                            className={`group/repo relative inline-flex items-center gap-2 rounded-md border border-border bg-background px-5 py-2.5 text-sm font-medium ${liftClasses}`}
-                          >
-                            <GitHubIcon className="h-5 w-5" />
-                            {project.repoVisibility === 'private' && (
-                              <>
-                                {/* Candado discreto junto al logo. El tooltip
-                                  es visual (hover y foco de teclado); el
-                                  lector de pantalla recibe el dato en el
-                                  aria-label del enlace. */}
-                                <LockIcon className="-ml-1 h-3.5 w-3.5 text-muted" />
-                                <span
-                                  aria-hidden="true"
-                                  className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs whitespace-nowrap text-foreground opacity-0 shadow-lg transition-opacity duration-150 group-hover/repo:opacity-100 group-focus-visible/repo:opacity-100 motion-reduce:transition-none"
-                                >
-                                  {projects.privateRepo}
-                                </span>
-                              </>
-                            )}
-                            GitHub
-                          </a>
-                        )}
-                        {project.demo && (
-                          <a
-                            href={project.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${projects.viewDemo}: ${texts.name}`}
-                            className={`inline-flex items-center gap-2 rounded-md border border-border bg-background px-5 py-2.5 text-sm font-medium ${liftClasses}`}
-                          >
-                            <ExternalLinkIcon className="h-5 w-5" />
-                            {projects.demoLabel}
-                          </a>
-                        )}
-                      </div>
+                  <div
+                    className={`flex flex-1 flex-col p-5 ${featured ? 'sm:p-6 lg:justify-center lg:p-8' : ''}`}
+                  >
+                    <h3
+                      className={`font-display font-semibold ${featured ? 'text-xl sm:text-2xl' : 'text-lg leading-snug'}`}
+                    >
+                      {texts.name}
+                    </h3>
+                    {/* La etiqueta solo aparece cuando NO hay ningún enlace
+                      que la sustituya. */}
+                    {project.internal && !project.repo && !project.demo && (
+                      <span className="mt-2 self-start rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-xs whitespace-nowrap text-muted">
+                        {projects.internalTag}
+                      </span>
                     )}
+                    <p
+                      className={`mt-2 leading-relaxed text-muted ${featured ? 'sm:mt-3' : 'text-sm'}`}
+                    >
+                      {texts.summary}
+                    </p>
+                    <TechChips
+                      technologies={project.technologies}
+                      limit={featured ? undefined : COMPACT_CHIPS}
+                      className={featured ? 'pt-5' : 'mt-auto pt-4'}
+                    />
+                    <div className="mt-5 flex flex-wrap items-center gap-2">
+                      <ProjectLinks project={project} name={texts.name} texts={projects} />
+                      <button
+                        type="button"
+                        onClick={() => setDetails(index)}
+                        aria-haspopup="dialog"
+                        aria-label={`${projects.viewDetails}: ${texts.name}`}
+                        className="ml-auto rounded-md px-2 py-2 text-sm font-medium text-accent underline-offset-4 hover:underline"
+                      >
+                        {projects.detailsLabel}
+                      </button>
+                    </div>
                   </div>
                   <span aria-hidden="true" className="spotlight" />
                 </article>
@@ -387,6 +366,14 @@ export function Projects({ content }: ProjectsProps) {
           )
         })}
       </ul>
+
+      {details !== null && (
+        <ProjectDetails
+          project={PROJECTS[details]}
+          texts={projects}
+          onClose={() => setDetails(null)}
+        />
+      )}
 
       {viewer !== null && openProject && openTexts && (
         <Lightbox

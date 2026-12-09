@@ -117,9 +117,14 @@ export const es: SiteContent = {
     privateRepo: 'Repositorio privado',
     demoLabel: 'App web',
     viewDemo: 'Abrir app web',
+    detailsLabel: 'Detalles',
+    viewDetails: 'Ver detalles del proyecto',
+    closeDetails: 'Cerrar detalles',
     items: {
       quotes: {
         name: 'Pedidos Especiales',
+        summary:
+          'Solicitudes, cotizaciones y SLA de pedidos especiales en 11 sucursales, con seguimiento hasta su orden de compra en SAP.',
         description:
           'En producción en 11 sucursales: los vendedores envían solicitudes de pedido especial, los compradores responden con hasta cinco opciones cotizadas medidas con SLA en horario hábil por zona horaria, y los pedidos confirmados se siguen a través de sus órdenes de compra de SAP Business One, leídas en vivo y en solo lectura desde HANA, con liberaciones de crédito y notificaciones automáticas.',
         detail:
@@ -149,6 +154,8 @@ export const es: SiteContent = {
       },
       'sales-reporting': {
         name: 'Sistema de Reporte de Ventas — SAP B1 HANA',
+        summary:
+          'Analítica comercial con 53 KPI, presupuestos y comparación anual sobre datos de SAP HANA en vivo.',
         description:
           'Plataforma de analítica comercial para un distribuidor de acero con 10 sucursales: consulta SAP Business One (HANA) en tiempo real y en solo lectura a través de una VPN sitio a sitio, gestiona presupuestos, carteras y auditoría en PostgreSQL, y entrega 53 KPIs validados con ~300 pruebas automatizadas, 64 de ellas contra HANA real.',
         detail:
@@ -174,6 +181,8 @@ export const es: SiteContent = {
       },
       bot: {
         name: 'Bot-Herinox — Asistente de IA sobre SAP',
+        summary:
+          'Asistente de chat que responde a directivos con cifras exactas de SAP y su fuente.',
         description:
           'Asistente de chat para directivos, desplegado en AWS y en fase piloto: Claude responde preguntas en español mediante tool calling con cifras exactas consultadas en vivo y en solo lectura en SAP Business One (HANA), devueltas como bloques tipados —cifras, tablas y acciones de seguimiento— con su fuente.',
         detail:
@@ -195,10 +204,12 @@ export const es: SiteContent = {
       },
       payments: {
         name: 'Sistema de Conciliación de Pagos',
+        summary:
+          'Importa los estados de seis cuentas bancarias y concilia con SAP cerca del 95 % de los depósitos en automático.',
         description:
-          'En producción desde octubre de 2026 para Crédito y Cobranza: importa los estados de cuenta de seis cuentas bancarias (CSV, TXT y PDF, con el formato detectado por su contenido), conserva solo los abonos de clientes y concilia cada uno contra los pagos de SAP Business One, en solo lectura desde HANA: alrededor del 95 % en automático, con más de 99 % de precisión en un periodo fuera de muestra.',
+          'En producción desde octubre de 2026 para Crédito y Cobranza: importa los estados de cuenta de seis cuentas bancarias (CSV, TXT y PDF, con el formato detectado por su contenido), conserva solo los abonos de clientes y concilia cada uno contra los pagos de SAP Business One, en solo lectura desde HANA: alrededor del 95 % en automático, con más de 99 % de precisión en un periodo fuera de muestra. El equipo da seguimiento a cada depósito con comentarios y toda eliminación deja un registro permanente.',
         detail:
-          'FastAPI + PostgreSQL y React/TypeScript (Mantine) en Docker sobre AWS; reverificación programada con candado consultivo, huella SHA-256 contra duplicados, bitácora de auditoría completa, umbral de 85 % de cobertura sobre ~370 pruebas y despliegues por OIDC.',
+          'FastAPI + PostgreSQL y React/TypeScript (Mantine) en Docker sobre AWS; reverificación programada con candado consultivo, huella SHA-256 contra duplicados, bitácora de auditoría completa, umbral de 85 % de cobertura sobre ~430 pruebas y despliegues por OIDC.',
         screenshots: [
           {
             alt: 'Tablero de abonos agrupado por cuenta bancaria, con fecha, importe, ordenante y concepto, forma de pago, sucursal, días pendientes y estado de cada depósito; los ya registrados en SAP aparecen tachados',
@@ -214,8 +225,57 @@ export const es: SiteContent = {
           },
         ],
       },
+      receivables: {
+        name: 'Reporte de Cartera',
+        summary:
+          'Cartera por sucursal y antigüedad, leída de SAP cada cinco minutos, con cierres de mes que no cambian.',
+        description:
+          'Desplegado en diciembre de 2026 para Crédito y Cobranza y Dirección: muestra lo que debe cada cliente por sucursal y días de atraso, leído en vivo y en solo lectura desde SAP Business One (HANA) cada cinco minutos. Los cierres de mes quedan congelados, así que un cambio posterior en SAP no altera una cifra ya reportada, y el sistema proyecta cuánto hay que cobrar para llegar a la meta de 95 % de cartera sana. Las capturas muestran datos de ejemplo.',
+        detail:
+          'FastAPI + PostgreSQL y React/TypeScript (Mantine) en Docker sobre AWS; cierres definitivos protegidos con disparadores en la base, exportación a PDF y Excel, acceso por sucursal, expedientes de crédito con bitácora, ~540 pruebas automatizadas y despliegues por OIDC.',
+        screenshots: [
+          {
+            alt: 'Carátula de cuentas por cobrar con datos inventados: cartera total, cambio contra el cierre anterior y porcentaje de cartera sana contra su meta de 95 %',
+            caption: 'Carátula en vivo (datos de ejemplo)',
+          },
+          {
+            alt: 'Pantalla de cierres con datos inventados: formulario para tomar un cierre a una fecha y tabla con un cierre preliminar y uno definitivo, quién tomó cada uno y su total',
+            caption: 'Cierres de mes (datos de ejemplo)',
+          },
+          {
+            alt: 'Seguimiento de un cliente en un teléfono móvil, con el formulario de comentarios y su historial',
+            caption: 'Seguimiento en móvil (datos de ejemplo)',
+          },
+        ],
+      },
+      landing: {
+        name: 'Sitio Web Corporativo de Herinox',
+        summary:
+          'Rediseño del sitio público: catálogo de productos, mapa interactivo de sucursales y solicitudes de cotización.',
+        description:
+          'Sitio público de una distribuidora de acero con 12 sucursales en 7 estados, rediseñado en noviembre de 2026: catálogo con fichas de especificaciones, línea del tiempo animada sobre el mapa de sucursales y un formulario de cotización que envía cada solicitud por correo a la sucursal elegida. La portada dibuja piezas de acero con miles de puntos animados.',
+        detail:
+          'Laravel 13 (PHP 8.3) con Blade y MySQL; animación en canvas calculada en un Web Worker, imágenes WebP al tamaño en que se muestran, respeto a la reducción de movimiento, Cloudflare Turnstile y límite de envíos en el formulario, y un entorno Docker que reproduce el hosting compartido.',
+        screenshots: [
+          {
+            alt: 'Portada del sitio de Herinox con el título «Acero inoxidable para cada proyecto» y un codo de tubería dibujado con miles de puntos sobre una foto del taller',
+            caption: 'Portada con la animación de puntos',
+          },
+          {
+            alt: 'Sección de productos del sitio de Herinox con tarjetas fotográficas de acero inoxidable, acero máquina y acero carbón',
+            caption: 'Catálogo de productos',
+          },
+          {
+            alt: 'Sección de sucursales con una línea del tiempo de 2001 a 2026, un mapa de México con las ubicaciones y la lista de sucursales con filtro por estado',
+            caption: 'Línea del tiempo y mapa de sucursales',
+          },
+          { alt: 'Portada del sitio de Herinox en un teléfono móvil', caption: 'Portada en móvil' },
+        ],
+      },
       pricing: {
         name: 'Generador de Listas de Precios',
+        summary:
+          'Calcula las listas de precios de 8 sucursales, explica cada cambio y verifica su carga en SAP.',
         description:
           'En producción desde octubre de 2026: calcula las listas de precios de venta de 8 sucursales a partir del maestro de SAP Business One leído en vivo y en solo lectura desde HANA, entrega los archivos listos para cargar en SAP, registra por qué cambió cada precio y después verifica que SAP cargó cada lista.',
         detail:
@@ -235,8 +295,33 @@ export const es: SiteContent = {
           },
         ],
       },
+      attendance: {
+        name: 'Reloj Checador',
+        summary:
+          'Lee los relojes de las sucursales cada cinco minutos y convierte las checadas en tarjetas listas para firma.',
+        description:
+          'Desplegado en AWS desde noviembre de 2026 y en validación con Recursos Humanos: lee 10 relojes checadores de las sucursales cada cinco minutos sin modificarlos nunca, guarda cada checada tal como llega, calcula la asistencia con reglas configurables y genera la tarjeta semanal de cada empleado en PDF, lista para firma. Las capturas muestran datos de ejemplo.',
+        detail:
+          'FastAPI + PostgreSQL y React/TypeScript (Mantine) en Docker sobre AWS; lector de relojes de solo lectura limitado a una lista cerrada de funciones, cargas idempotentes, segundo factor obligatorio, respaldos cifrados a S3 cada hora con restauración probada, ~540 pruebas automatizadas y despliegues por OIDC.',
+        screenshots: [
+          {
+            alt: 'Vista semanal de asistencia con empleados inventados: estado de cada día, días trabajados, faltas, días incompletos e inconsistencias por persona',
+            caption: 'Vista semanal (datos de ejemplo)',
+          },
+          {
+            alt: 'Tarjeta checadora de un empleado inventado con las checadas de cada día, estado, retardo, comida, tiempo trabajado, tiempo extra y resumen de asistencias',
+            caption: 'Tarjeta del empleado (datos de ejemplo)',
+          },
+          {
+            alt: 'Pantalla de inconsistencias con empleados inventados, agrupadas por tipo: checadas sin emparejar, sin horario y sin grupo',
+            caption: 'Inconsistencias por revisar (datos de ejemplo)',
+          },
+        ],
+      },
       glpi: {
         name: 'Mesa de Servicio de TI — GLPI',
+        summary:
+          'Portal de soporte, SLA e inventario de 522 activos para un grupo de tres empresas.',
         description:
           'Gestión de servicios de TI para un grupo de tres empresas, en producción desde octubre de 2026: portal de autoservicio en español, categorías de tickets con SLA en horario hábil e inventario de 522 activos y 67 licencias cargado y verificado con scripts idempotentes sobre la API REST de GLPI.',
         detail:
@@ -258,6 +343,8 @@ export const es: SiteContent = {
       },
       melanoma: {
         name: 'Detección asistida de melanoma',
+        summary:
+          'Proyecto de tesis: probabilidad calibrada de melanoma y mapa de activación para imágenes dermatoscópicas.',
         description:
           'Proyecto de tesis, aún sin desplegar: herramienta de apoyo a la priorización —no un dispositivo de diagnóstico— que entrega una probabilidad calibrada de melanoma y un mapa de activación para una imagen dermatoscópica. Entrenada con ISIC 2020, con particiones por paciente sin duplicados y un conjunto de prueba bloqueado.',
         detail:

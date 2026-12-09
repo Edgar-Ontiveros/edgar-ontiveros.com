@@ -97,12 +97,20 @@ export interface SiteContent {
     demoLabel: string
     /** Prefijo del nombre accesible de ese enlace (mismo patrón que viewRepo). */
     viewDemo: string
+    /** Botón que abre la ventana de detalles de cada tarjeta. */
+    detailsLabel: string
+    /** Prefijo del nombre accesible de ese botón (mismo patrón que viewRepo). */
+    viewDetails: string
+    /** Nombre accesible del botón que cierra la ventana de detalles. */
+    closeDetails: string
     /** Textos por proyecto (los datos sin idioma viven en projects.ts). */
     items: Record<
       ProjectId,
       {
         name: string
-        /** Problema → solución, escaneable en segundos. */
+        /** Una frase para la tarjeta. */
+        summary: string
+        /** Problema → solución; se lee en la ventana de detalles. */
         description: string
         /** Línea secundaria de ingeniería, del doc. */
         detail: string

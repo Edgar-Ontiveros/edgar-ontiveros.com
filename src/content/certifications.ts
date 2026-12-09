@@ -42,6 +42,14 @@ function preview(base: string, width: number, height: number): CertificationPrev
 
 export const CERTIFICATIONS: Certification[] = [
   {
+    title: 'Redes Informáticas de Internet',
+    issuer: 'Platzi',
+    year: 2026,
+    date: '2026-10-12',
+    file: '2026-redes-informaticas-internet.pdf',
+    preview: preview('2026-redes-informaticas-internet', 1400, 1082),
+  },
+  {
     title: 'Introducción a AWS: Fundamentos del Cloud Computing',
     issuer: 'Platzi',
     year: 2026,

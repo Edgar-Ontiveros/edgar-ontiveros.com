@@ -12,7 +12,7 @@
  * Todos los proyectos enlazan su repositorio de GitHub (`repo`); la
  * visibilidad (`repoVisibility`) sale de `gh repo view --json visibility` y
  * los privados muestran un candado junto al logo. Los sistemas desplegados
- * enlazan su app web (`demo`, con login), tomada del README o de la
+ * enlazan su app web (`demo`; las internas piden login), tomada del README o de la
  * configuración de despliegue de cada repositorio y verificada con respuesta
  * 200. La etiqueta "Proyecto interno" solo se muestra en tarjetas que no
  * tengan ningún enlace.
@@ -22,7 +22,10 @@ export const PROJECT_IDS = [
   'sales-reporting',
   'bot',
   'payments',
+  'receivables',
+  'landing',
   'pricing',
+  'attendance',
   'glpi',
   'melanoma',
 ] as const
@@ -52,7 +55,7 @@ export interface Project {
   /** Visibilidad del repositorio (`gh repo view --json visibility`): los
       privados llevan candado y lo anuncian en el nombre accesible. */
   repoVisibility?: 'public' | 'private'
-  /** App web en producción (pide login). */
+  /** App web en producción (las internas piden login; la landing es pública). */
   demo?: string
   /** Herramienta interna: sin `repo` ni `demo`, la tarjeta muestra la etiqueta
       de proyecto interno en lugar de enlaces. */
@@ -61,18 +64,24 @@ export interface Project {
 
 const IMAGE_DIR = '/images/projects'
 
-/** Capturas de producción de tamaño uniforme (área de página de 1600x900).
-    Las demás llevan objetos literales con las dimensiones que imprime el
-    script. */
-function screenshot(base: string, placeholder: string): ProjectScreenshot {
+/** Captura generada por el script. `width`/`height` son las dimensiones de la
+    versión large que imprime (por omisión, el área de página de 1600x900); la
+    miniatura mide 800 px de ancho, o menos si el original es más angosto. */
+function screenshot(
+  base: string,
+  placeholder: string,
+  width = 1600,
+  height = 900,
+): ProjectScreenshot {
+  const thumbWidth = Math.min(800, width)
   return {
     thumb: `${IMAGE_DIR}/${base}-thumb.webp`,
-    thumbWidth: 800,
-    thumbHeight: 450,
+    thumbWidth,
+    thumbHeight: Math.round((thumbWidth / width) * height),
     placeholder,
     large: `${IMAGE_DIR}/${base}-large.webp`,
-    largeWidth: 1600,
-    largeHeight: 900,
+    largeWidth: width,
+    largeHeight: height,
   }
 }
 
@@ -260,6 +269,67 @@ export const PROJECTS: Project[] = [
     internal: true,
   },
   {
+    id: 'receivables',
+    technologies: [
+      'FastAPI',
+      'PostgreSQL',
+      'SAP HANA (hdbcli)',
+      'React + TypeScript',
+      'Docker',
+      'AWS',
+    ],
+    screenshots: [
+      screenshot(
+        'receivables-1-cover',
+        'data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoYAA4APt1cpkyopSOiMAgBEBuJYwCdL1AB0jX6TOaCIUHPiAD+7FEBKNUbogaTFAjDYsQEmcUtv6yUDElqxorJZebucfkpSRtSOu5sKiginVlij2YiBSda0hCH5GZi46wAAA==',
+      ),
+      screenshot(
+        'receivables-2-closings',
+        'data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYABIAPt1Wp0yopCOiMBgMARAbiWUAxvQPS7We6WnkEvJ+oAD+2tOxSV3V38Qifob1nLxfVOAQzx4t94F7dBCbrBk2qGso26kJyc8BSfEoWTJG1W+Ccu3xvgL93CCaHyV+Heb3QgW8S8uI2aT0FLJAAAA=',
+        1600,
+        1225,
+      ),
+      screenshot(
+        'receivables-3-mobile',
+        'data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACwBQCdASoYACsAPs1SoEynpKMiOrZoAPAZiWUAx+QWHL5mt14/sqxpO4DZfpHWu7Ag67SMdsAA/u9VGXiTAw18xJF/Tu/sFai6S/IEikXrQFlQl8iS9an1op1mIWlDeGs0pJ/VMJs/Z+Dnjh+u/53h83nWy/+p66NkLy7LHunLwzhYw8bjDnQ0Usv3/7fTuEo7ZZzzU7kjus93/r/z1o2PTaLf6e/Kxibkqh6evIvlsQQAAAA=',
+        780,
+        1400,
+      ),
+    ],
+    repo: 'https://github.com/Edgar-Ontiveros/Reporte-Credito_y_Cobranza',
+    repoVisibility: 'private',
+    demo: 'https://cartera.appsherinox.com/',
+    internal: true,
+  },
+  {
+    id: 'landing',
+    technologies: ['Laravel', 'PHP', 'MySQL', 'JavaScript', 'Docker'],
+    screenshots: [
+      screenshot(
+        'landing-1-home',
+        'data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQAwCdASoYAA4APt1cpkyopSOiMAgBEBuJYwCdFQgAcVyJPAFd9nAA/ie4wiPvOeSzc6nhSsr0LsdWa+guOnzyigqXjIUSaB05QDv5/rzUSOomFOSJqmlp2+hHMUG1Mngt6k1n5MjvsAicH5eClg1Wah1TMjlb/11LwtVGvzXXVEo8JhZ+PPOSAAA=',
+      ),
+      screenshot(
+        'landing-2-products',
+        'data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoYAA4APt1apkyopSOiMAgBEBuJQBdgBDv7mg2CrrKT0yQAAP7rgj4v7mhk7QDRQFffbRM5rnCFO3w6PYn2sl8ZwR5bzRMa7rUeEo03blswW4n/5sv+BTolCot1P+MI209z4Vs19uFOP2Basg34b+uDd8CXKkdCdTfXUNkOBjAgIjLFW50AAA==',
+      ),
+      screenshot(
+        'landing-3-branches',
+        'data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQAwCdASoYAA4APt1apkyopSOiMAgBEBuJZQC7AB5UDG6f/41AAP7JccdJLXVEpukYgOO7CNKwMggRY9Pnl4gM40O2QlztWnolKtK3uSi4qcSto2THxT0O5ABlcPtXRdwK2OXGL1snJSqLIAA=',
+      ),
+      screenshot(
+        'landing-4-mobile',
+        'data:image/webp;base64,UklGRl4BAABXRUJQVlA4IFIBAABwCACdASoYADQAPt1YpU0opKOiMBgMARAbiWIAuzOYx7RgDl1MtV875SFym5VvK4zqeuM8mHO5RJVUvm0pnIiHfV900oApDDLtBggAAP71GB4yD0yqwPgCu6lWqJd5b8wXoZgN12dOm8H3KQV29D+rmoDc81Yje1uJZRBmkMRx90nYmoLjrKvIS7G3BaW1i1ETqZd1E+yF4jfgeSa03kXnmzvHgCnYVcBHXGVaax3lZvaJnfF9DmDTsZRbmLFAo6Ze0tFcso4kCPz/BgKnNTVHQc5xfAvHAEF/StTdK43pUet9a6YR3/Dkn6huKvFZnGjaGivDjGKqcMwnoMo42E4JOo+a8bjDCBw/CwSVw35sAf53duaRy1IGa7OBpdDSrP1J3pnn4hp3tB/9rMENxnygn/r/vlL3eYnyjK0V/wUNxMLCmG7ugY1EwJHHW5ourAAAAA==',
+        780,
+        1688,
+      ),
+    ],
+    repo: 'https://github.com/Edgar-Ontiveros/landing-herinox',
+    repoVisibility: 'private',
+    demo: 'https://www.herinox.com.mx/',
+    internal: false,
+  },
+  {
     id: 'pricing',
     technologies: ['FastAPI', 'PostgreSQL', 'SAP HANA (hdbcli)', 'Pandas', 'React', 'AWS'],
     screenshots: [
@@ -279,6 +349,41 @@ export const PROJECTS: Project[] = [
     repo: 'https://github.com/Edgar-Ontiveros/auto-precios',
     repoVisibility: 'private',
     demo: 'https://precios.appsherinox.com/',
+    internal: true,
+  },
+  {
+    id: 'attendance',
+    technologies: [
+      'FastAPI',
+      'PostgreSQL',
+      'React + TypeScript',
+      'Docker',
+      'AWS',
+      'GitHub Actions',
+    ],
+    screenshots: [
+      screenshot(
+        'attendance-1-week',
+        'data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoYAA8APt1ep00opSOiMAgBEBuJZQCdIDfJ/gPI81TisyVwAP7nr30/fpYZb/PNmS0DJi94uZkYz4z/qb7CxdWqjYNougjDuw6O7q08+AAAAA==',
+        1200,
+        750,
+      ),
+      screenshot(
+        'attendance-2-timecard',
+        'data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoYABgAPt1epkyopSOiMAgBEBuJZwDOWBgDA0YU9FDR0AAA/uALYQvb0M9brbpMHy5vD7vpt2uwutfY868hP1zg8BqnG/WGcoIAAA==',
+        1200,
+        1178,
+      ),
+      screenshot(
+        'attendance-3-issues',
+        'data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoYABEAPt1epkyopSOiMAgBEBuJZwDOdCHfwfsMrzPrb4AA/uAKuOINFXOi+SNdrfaSivV7iMIA2yotoIAn0fYAAAA=',
+        1200,
+        833,
+      ),
+    ],
+    repo: 'https://github.com/Edgar-Ontiveros/checador-herinox',
+    repoVisibility: 'private',
+    demo: 'https://checador.appsherinox.com/',
     internal: true,
   },
   {

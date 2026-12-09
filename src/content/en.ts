@@ -116,9 +116,14 @@ export const en: SiteContent = {
     privateRepo: 'Private repository',
     demoLabel: 'Web App',
     viewDemo: 'Open web app',
+    detailsLabel: 'Details',
+    viewDetails: 'View project details',
+    closeDetails: 'Close details',
     items: {
       quotes: {
         name: 'Special Orders System',
+        summary:
+          'Special-order requests, quotes and SLAs for 11 branches, followed through to their purchase orders in SAP.',
         description:
           'In production across 11 branches: sales reps submit special-order requests, buyers answer with up to five quoted options tracked against business-hours SLAs per time zone, and confirmed orders are followed through their SAP Business One purchase orders, read live and read-only from HANA, with credit holds and automatic notifications.',
         detail:
@@ -148,6 +153,8 @@ export const en: SiteContent = {
       },
       'sales-reporting': {
         name: 'Sales Reporting System — SAP B1 HANA',
+        summary:
+          'Commercial analytics with 53 KPIs, budgets and year-over-year comparison on live SAP HANA data.',
         description:
           'Commercial analytics platform for a 10-branch steel distributor: queries SAP Business One (HANA) in real time and read-only over a site-to-site VPN, manages budgets, portfolios and auditing in PostgreSQL, and delivers 53 KPIs validated with ~300 automated tests, 64 of them against live HANA.',
         detail:
@@ -173,6 +180,8 @@ export const en: SiteContent = {
       },
       bot: {
         name: 'Bot-Herinox — AI Assistant over SAP',
+        summary:
+          'Chat assistant that answers executives’ questions with exact, sourced figures from SAP.',
         description:
           'Chat assistant for executives, deployed on AWS and in a pilot phase: Claude answers questions in Spanish through tool calling with exact figures queried live and read-only from SAP Business One (HANA), returned as typed blocks — figures, tables and follow-up actions — with their source.',
         detail:
@@ -194,10 +203,12 @@ export const en: SiteContent = {
       },
       payments: {
         name: 'Payment Reconciliation System',
+        summary:
+          'Imports statements from six bank accounts and matches about 95% of deposits to SAP automatically.',
         description:
-          'In production since October 2026 for Credit & Collections: imports statements from six bank accounts (CSV, TXT and PDF, with the format detected from the content), keeps only customer deposits and reconciles each one against payments in SAP Business One, read-only from HANA — about 95% automatically, with over 99% precision on a held-out period.',
+          'In production since October 2026 for Credit & Collections: imports statements from six bank accounts (CSV, TXT and PDF, with the format detected from the content), keeps only customer deposits and reconciles each one against payments in SAP Business One, read-only from HANA — about 95% automatically, with over 99% precision on a held-out period. Teams follow up on each deposit with comments, and deletions leave a permanent record.',
         detail:
-          'FastAPI + PostgreSQL and React/TypeScript (Mantine) in Docker on AWS; scheduled re-checks under an advisory lock, SHA-256 duplicate fingerprints, a full audit log, an 85% coverage gate over ~370 tests and OIDC deploys.',
+          'FastAPI + PostgreSQL and React/TypeScript (Mantine) in Docker on AWS; scheduled re-checks under an advisory lock, SHA-256 duplicate fingerprints, a full audit log, an 85% coverage gate over ~430 tests and OIDC deploys.',
         screenshots: [
           {
             alt: "Payments board grouped by bank account, listing each deposit's date, amount, payer and concept, payment method, branch, days pending and status, with deposits already registered in SAP struck through",
@@ -213,8 +224,60 @@ export const en: SiteContent = {
           },
         ],
       },
+      receivables: {
+        name: 'Accounts Receivable Report',
+        summary:
+          'Receivables by branch and age, read from SAP every five minutes, with month-end closings that never change.',
+        description:
+          'Deployed in December 2026 for Credit & Collections and management: shows what each customer owes by branch and days overdue, read live and read-only from SAP Business One (HANA) every five minutes. Month-end closings are frozen, so later changes in SAP never alter a reported figure, and the system projects how much must be collected to reach the 95% healthy-portfolio goal. Screenshots show sample data.',
+        detail:
+          'FastAPI + PostgreSQL and React/TypeScript (Mantine) in Docker on AWS; final closings locked by database triggers, PDF and Excel exports, per-branch access, credit files with an audit log, ~540 automated tests and OIDC deploys.',
+        screenshots: [
+          {
+            alt: 'Accounts receivable cover page with invented data: total portfolio, change against the previous closing and the healthy-portfolio percentage against its 95% goal',
+            caption: 'Live cover page (sample data)',
+          },
+          {
+            alt: 'Closings page with invented data: form to take a closing at a given date and a table with a preliminary and a final closing, who took each one and its total',
+            caption: 'Month-end closings (sample data)',
+          },
+          {
+            alt: 'Customer follow-up on a mobile phone, with the comment form and the comment history',
+            caption: 'Customer follow-up on mobile (sample data)',
+          },
+        ],
+      },
+      landing: {
+        name: 'Herinox Corporate Website',
+        summary:
+          'Redesign of the public website: product catalog, interactive branch map and quote requests.',
+        description:
+          'Public website of a steel distributor with 12 branches in 7 Mexican states, redesigned in November 2026: product catalog with specification sheets, an animated timeline over the branch map, and a quote form that emails each request to the chosen branch. The home page draws steel parts out of thousands of animated points.',
+        detail:
+          'Laravel 13 (PHP 8.3) with Blade and MySQL; canvas animation computed in a Web Worker, WebP images sized to their layout, reduced-motion support, Cloudflare Turnstile and rate limiting on the form, and a Docker environment that mirrors the shared hosting.',
+        screenshots: [
+          {
+            alt: 'Home page of the Herinox website with the headline “Acero inoxidable para cada proyecto” and a pipe elbow drawn with thousands of points over a photo of the machine shop',
+            caption: 'Home page with the point animation',
+          },
+          {
+            alt: 'Product section of the Herinox website with photo cards for stainless steel, machinery steel and carbon steel',
+            caption: 'Product catalog',
+          },
+          {
+            alt: 'Branch section with a 2001–2026 timeline, a map of Mexico with the branch locations and a list of branches filtered by state',
+            caption: 'Timeline and branch map',
+          },
+          {
+            alt: 'Home page of the Herinox website on a mobile phone',
+            caption: 'Mobile home page',
+          },
+        ],
+      },
       pricing: {
         name: 'Branch Price List Generator',
+        summary:
+          'Calculates the sale-price lists of 8 branches, explains every change and verifies the load into SAP.',
         description:
           'In production since October 2026: calculates the sale-price lists of 8 branches from SAP Business One master data read live and read-only from HANA, delivers SAP-ready load files, records why every price changed and then verifies that SAP loaded each list.',
         detail:
@@ -234,8 +297,33 @@ export const en: SiteContent = {
           },
         ],
       },
+      attendance: {
+        name: 'Time & Attendance System',
+        summary:
+          'Reads the time clocks of the branches every five minutes and turns punches into timecards ready to sign.',
+        description:
+          'Deployed on AWS since November 2026 and being validated with Human Resources: reads 10 time clocks across the branches every five minutes without ever modifying them, stores each punch exactly as received, calculates attendance with configurable rules and produces the weekly timecard of each employee as a PDF ready to sign. Screenshots show sample data.',
+        detail:
+          'FastAPI + PostgreSQL and React/TypeScript (Mantine) in Docker on AWS; a read-only clock reader restricted to an allow-list of functions, idempotent loads, mandatory two-factor sign-in, hourly encrypted backups to S3 with tested restores, ~540 automated tests and OIDC deploys.',
+        screenshots: [
+          {
+            alt: 'Weekly attendance view with invented employees: the status of each day, days worked, absences, incomplete days and issues per person',
+            caption: 'Weekly view (sample data)',
+          },
+          {
+            alt: 'Timecard of an invented employee with the punches of each day, status, lateness, meal time, hours worked, overtime and attendance summary',
+            caption: 'Employee timecard (sample data)',
+          },
+          {
+            alt: 'Issues page with invented employees, grouped by type: unpaired punches, no schedule and no group',
+            caption: 'Issues to review (sample data)',
+          },
+        ],
+      },
       glpi: {
         name: 'IT Service Desk — GLPI',
+        summary:
+          'Self-service support portal, SLAs and an inventory of 522 assets for a three-company group.',
         description:
           'IT service management for a three-company group, in production since October 2026: a self-service portal in Spanish, ticket categories with business-hours SLAs, and an inventory of 522 assets and 67 licenses loaded and verified with idempotent scripts over the GLPI REST API.',
         detail:
@@ -257,6 +345,8 @@ export const en: SiteContent = {
       },
       melanoma: {
         name: 'Assisted Melanoma Detection',
+        summary:
+          'Thesis project: calibrated melanoma probability and activation map for dermatoscopic images.',
         description:
           'Thesis project, not yet deployed: a triage-support tool — not a diagnostic device — that returns a calibrated melanoma probability and a class-activation map for a dermatoscopic image. Trained on ISIC 2020 with deduplicated, patient-grouped splits and a locked test set.',
         detail:
