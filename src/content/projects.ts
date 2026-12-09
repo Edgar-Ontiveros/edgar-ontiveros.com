@@ -370,9 +370,9 @@ export const PROJECTS: Project[] = [
       ),
       screenshot(
         'attendance-2-timecard',
-        'data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoYABgAPt1epkyopSOiMAgBEBuJZwDOWBgDA0YU9FDR0AAA/uALYQvb0M9brbpMHy5vD7vpt2uwutfY868hP1zg8BqnG/WGcoIAAA==',
+        'data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoYABYAPt1ep0yopSOiMAgBEBuJZwAAW+9uE9vQsti2RgAA/uevd+IQxPH8gRn+9NT6kp5FIvCIhEPD0oBWDH4x2Xoui+1HWZYgAA==',
         1200,
-        1178,
+        1125,
       ),
       screenshot(
         'attendance-3-issues',

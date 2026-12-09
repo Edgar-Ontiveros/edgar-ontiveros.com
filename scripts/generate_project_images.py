@@ -319,6 +319,7 @@ REDACTIONS: dict[str, list[Box]] = {
     #
     # cartera-*.jpg (capturas del manual de uso) y checador-*.png (base de
     # demostración): personas, clientes e importes inventados; sin censura.
+    # La tarjeta va recortada a 1200x1125, sin la nota del pie.
     #
     # landing-*.png: sitio público www.herinox.com.mx; sin censura.
 }

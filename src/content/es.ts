@@ -42,13 +42,13 @@ export const es: SiteContent = {
     paragraphs: [
       'Soy ingeniero físico y terminé haciendo lo que mejor hacen los físicos: construir modelos que tienen que sobrevivir al contacto con la realidad. Hoy eso significa software en producción — diseño APIs REST en FastAPI, modelo datos en PostgreSQL, construyo interfaces en React y despliego en AWS con Docker y CI/CD.',
       'El machine learning entra donde resuelve algo real — forecasting, clasificación, similarity matching — siempre entregado como una aplicación que la gente usa a diario, nunca un notebook que se queda en el análisis.',
-      'Actualmente construyo la plataforma interna que usan las 11 sucursales de Herinox; antes, automatización y sistemas de datos de producción en la industria aeroespacial, en Safran.',
+      'Actualmente construyo la plataforma interna que usan las 12 sucursales de Herinox; antes, automatización y sistemas de datos de producción en la industria aeroespacial, en Safran.',
     ],
     photoAlt: 'Retrato de Edgar Ontiveros',
     metrics: [
       { value: '2+', label: 'años entregando software' },
-      { value: '4', label: 'sistemas en producción' },
-      { value: '11', label: 'sucursales atendidas' },
+      { value: '8', label: 'sistemas en producción' },
+      { value: '12', label: 'sucursales atendidas' },
     ],
   },
   experience: {
@@ -64,7 +64,7 @@ export const es: SiteContent = {
             role: 'Machine Learning Engineer & Developer',
             period: 'Ago 2026 – Actual',
             intro:
-              'Construyendo la plataforma interna de software que usan las 11 sucursales de la empresa.',
+              'Construyendo la plataforma interna de software que usan las 12 sucursales de la empresa.',
             bullets: [
               'Diseño y entrego herramientas internas full-stack — FastAPI, PostgreSQL y React + TypeScript — que reemplazan flujos manuales de Excel para los equipos de ventas, compras y precios.',
               'Opero los servicios en AWS EC2 con Docker, nginx y GitHub Actions; tests, linting y chequeo de tipos condicionan cada release a producción.',
@@ -308,7 +308,7 @@ export const es: SiteContent = {
         summary:
           'Lee los relojes de las sucursales cada cinco minutos y convierte las checadas en tarjetas listas para firma.',
         description:
-          'Desplegado en AWS desde noviembre de 2026 y en validación con Recursos Humanos: lee 10 relojes checadores de las sucursales cada cinco minutos sin modificarlos nunca, guarda cada checada tal como llega, calcula la asistencia con reglas configurables y genera la tarjeta semanal de cada empleado en PDF, lista para firma. Las capturas muestran datos de ejemplo.',
+          'En producción desde noviembre de 2026 para Recursos Humanos: lee 10 relojes checadores de las sucursales cada cinco minutos sin modificarlos nunca, guarda cada checada tal como llega, calcula la asistencia con reglas configurables y genera la tarjeta semanal de cada empleado en PDF, lista para firma. Las capturas muestran datos de ejemplo.',
         detail:
           'FastAPI + PostgreSQL y React/TypeScript (Mantine) en Docker sobre AWS; lector de relojes de solo lectura limitado a una lista cerrada de funciones, cargas idempotentes, segundo factor obligatorio, respaldos cifrados a S3 cada hora con restauración probada, ~540 pruebas automatizadas y despliegues por OIDC.',
         screenshots: [

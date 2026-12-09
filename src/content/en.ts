@@ -42,13 +42,13 @@ export const en: SiteContent = {
     paragraphs: [
       "I'm a physics engineer who ended up doing what physicists do best: building models that have to survive contact with reality. Today that means production software — I design REST APIs in FastAPI, model data in PostgreSQL, build interfaces in React, and deploy on AWS with Docker and CI/CD.",
       'Machine learning goes in where it solves something real — forecasting, classification, similarity matching — always shipped as an application people use daily, never a notebook that stops at the analysis.',
-      "Currently building the internal platform used across Herinox's 11 branches; previously, automation and production data systems in aerospace at Safran.",
+      "Currently building the internal platform used across Herinox's 12 branches; previously, automation and production data systems in aerospace at Safran.",
     ],
     photoAlt: 'Portrait of Edgar Ontiveros',
     metrics: [
       { value: '2+', label: 'years shipping' },
-      { value: '4', label: 'systems in production' },
-      { value: '11', label: 'branches served' },
+      { value: '8', label: 'systems in production' },
+      { value: '12', label: 'branches served' },
     ],
   },
   experience: {
@@ -63,7 +63,7 @@ export const en: SiteContent = {
             id: 'herinox',
             role: 'Machine Learning Engineer & Developer',
             period: 'Aug 2026 – Present',
-            intro: "Building the internal software platform used across the company's 11 branches.",
+            intro: "Building the internal software platform used across the company's 12 branches.",
             bullets: [
               'Design and ship full-stack internal tools — FastAPI, PostgreSQL and React + TypeScript — replacing manual Excel workflows for the sales, purchasing and pricing teams.',
               'Operate services on AWS EC2 with Docker, nginx and GitHub Actions; tests, linting and type checks gate every production release.',
@@ -310,7 +310,7 @@ export const en: SiteContent = {
         summary:
           'Reads the time clocks of the branches every five minutes and turns punches into timecards ready to sign.',
         description:
-          'Deployed on AWS since November 2026 and being validated with Human Resources: reads 10 time clocks across the branches every five minutes without ever modifying them, stores each punch exactly as received, calculates attendance with configurable rules and produces the weekly timecard of each employee as a PDF ready to sign. Screenshots show sample data.',
+          'In production since November 2026 for Human Resources: reads 10 time clocks across the branches every five minutes without ever modifying them, stores each punch exactly as received, calculates attendance with configurable rules and produces the weekly timecard of each employee as a PDF ready to sign. Screenshots show sample data.',
         detail:
           'FastAPI + PostgreSQL and React/TypeScript (Mantine) in Docker on AWS; a read-only clock reader restricted to an allow-list of functions, idempotent loads, mandatory two-factor sign-in, hourly encrypted backups to S3 with tested restores, ~540 automated tests and OIDC deploys.',
         screenshots: [
