@@ -47,7 +47,7 @@ export const es: SiteContent = {
     photoAlt: 'Retrato de Edgar Ontiveros',
     metrics: [
       { value: '2+', label: 'años entregando software' },
-      { value: '8', label: 'sistemas en producción' },
+      { value: '9', label: 'sistemas en producción' },
       { value: '12', label: 'sucursales atendidas' },
     ],
   },
@@ -192,7 +192,7 @@ export const es: SiteContent = {
         summary:
           'Asistente de chat que responde a directivos con cifras exactas de SAP y su fuente.',
         description:
-          'Asistente de chat para directivos, desplegado en AWS y en fase piloto: Claude responde preguntas en español mediante tool calling con cifras exactas consultadas en vivo y en solo lectura en SAP Business One (HANA), devueltas como bloques tipados —cifras, tablas y acciones de seguimiento— con su fuente.',
+          'Asistente de chat para directivos, en producción en AWS: Claude responde preguntas en español mediante tool calling con cifras exactas consultadas en vivo y en solo lectura en SAP Business One (HANA), devueltas como bloques tipados —cifras, tablas y acciones de seguimiento— con su fuente.',
         detail:
           'FastAPI + PostgreSQL y una PWA en React/TypeScript en Docker sobre AWS; 22 consultas SQL parametrizadas más un modo de consulta abierta validado sobre el árbol sintáctico contra una lista de tablas permitidas, usuario de HANA de solo lectura, límites de uso, ~280 pruebas y despliegues por OIDC condicionados a CI.',
         screenshots: [
